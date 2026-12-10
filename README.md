@@ -1,13 +1,10 @@
-# Dessert Special Menu — منيو تفاعلي
+# Drizzle — منيو تفاعلي
 
-تضغط على أي صنف، يطلع لك الفيديو والسعر والمكونات، وزر يرجعك للمنيو. عربي وإنجليزي.
-الفيديوهات موجودة في مجلد videos وجاهزة.
+تضغط على أي صنف، يطلع لك الفيديو والسعر بالريال والمكونات. عربي وإنجليزي.
 
-## 2) ارفعه على GitHub
-1. github.com ← New repository ← اسمه مثلاً `dessert-menu` ← Public ← Create.
-2. Add file ← Upload files ← اسحب `index.html` ومجلد `videos` ← Commit changes.
-3. Settings ← Pages ← Branch: `main` / `(root)` ← Save.
-4. بعد دقيقة يطلع رابطك: `https://اسمك.github.io/dessert-menu/`
+- `index.html` الصفحة كلها. الأسعار والأصناف واسم الكافيه في آخر الملف (CAFE و MENU).
+- `videos/` مقطع كل صنف (اسم الملف = file في MENU).
+- `cards/` صور الأصناف في المنيو + فيديو الواجهة hero.mp4.
+- `thumbs/` صور أول لقطة لكل مقطع.
 
-## 3) عدّل الأسعار أو المكونات
-افتح `index.html` وعدّل القائمة `MENU` في آخر الملف.
+مقاطع القهوة المطلوبة: `videos/espresso.mp4`, `videos/latte.mp4`, `videos/v60.mp4`, `videos/cold-brew.mp4`
