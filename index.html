@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dessert Special Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Josefin+Sans:wght@400;600;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff0d9; --card:#fff7ea; --gold:#bf9d68; --brown:#8a6a3c; --ink:#6b4f2a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Josefin Sans","Tajawal",sans-serif}
+  body{min-height:100vh;display:flex;justify-content:center}
+  .phone{width:100%;max-width:480px;padding:28px 18px 60px;position:relative}
+  .phone::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+    background-image:radial-gradient(circle at 20% 30%,var(--brown) 2px,transparent 3px),
+      radial-gradient(circle at 70% 60%,var(--brown) 2px,transparent 3px);
+    background-size:60px 60px}
+
+  header{text-align:center;margin:18px 0 26px;animation:rise .8s ease both}
+  .tag{font-size:11px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+  h1{font-weight:700;font-size:64px;letter-spacing:.04em;color:var(--gold);line-height:1;margin-top:10px}
+  .script{font-family:"Great Vibes",cursive;font-size:46px;color:var(--gold);margin-top:-6px}
+  .hint{font-family:"Tajawal",sans-serif;font-size:14px;color:var(--brown);margin-top:12px;opacity:.85}
+
+  section{border:2.5px solid var(--gold);border-radius:30px;padding:18px 16px;margin-bottom:18px;
+    background:rgba(255,247,234,.6);animation:rise .8s ease both}
+  section:nth-of-type(2){animation-delay:.12s} section:nth-of-type(3){animation-delay:.24s}
+  .sec-title{font-weight:700;font-size:20px;color:var(--brown);margin:0 4px 10px;display:flex;align-items:center;gap:8px}
+  .sec-title span{font-size:22px}
+
+  .item{display:flex;align-items:center;gap:14px;width:100%;border:0;background:transparent;
+    padding:9px 6px;border-radius:18px;cursor:pointer;text-align:left;font:inherit;color:inherit;
+    transition:background .2s,transform .15s}
+  .item:active{transform:scale(.97)}
+  .item:hover{background:rgba(191,157,104,.12)}
+  .thumb{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;position:relative;
+    background:linear-gradient(135deg,#f3dfbd,#e6c999);box-shadow:0 3px 10px rgba(138,106,60,.18);
+    display:grid;place-items:center;font-size:26px}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .name{flex:0 1 auto;font-size:18px;color:var(--brown);white-space:nowrap}
+  .dots{flex:1;min-width:12px;border-bottom:2px dotted rgba(191,157,104,.55);margin:0 6px;transform:translateY(4px)}
+  .price{font-weight:700;font-size:18px;color:var(--gold)}
+
+  /* Item sheet */
+  .sheet{position:fixed;inset:0;z-index:10;display:flex;justify-content:center;
+    background:#000;opacity:0;pointer-events:none;transition:opacity .35s}
+  .sheet.open{opacity:1;pointer-events:auto}
+  .sheet{align-items:center;background:var(--bg)}
+  .stage{position:relative;width:min(100vw,100dvh*9/16,480px);aspect-ratio:9/16;overflow:hidden;
+    background:#d9c3a0;container-type:size;border-radius:clamp(0px,(100vw - 480px)*9,22px)}
+  .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform:scale(1.04);
+    transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .sheet.open .stage video{transform:scale(1)}
+  .missing{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:40px;
+    font-family:"Tajawal",sans-serif;color:var(--brown);font-size:16px;line-height:1.7}
+  .missing b{display:block;font-size:64px;margin-bottom:8px}
+  .back{position:absolute;top:3.2cqh;left:4.9cqw;width:32cqw;height:5.1cqh;z-index:2;border:.35cqw solid var(--gold);
+    background:#fff0d9;color:var(--brown);font:700 3.1cqw "Josefin Sans",sans-serif;border-radius:999px;cursor:pointer}
+  .info{position:absolute;left:4.9cqw;width:90.2cqw;top:74.6cqh;height:21.6cqh;z-index:2;
+    background:#fff0d9;border:.45cqw solid var(--gold);border-radius:4.8cqw;padding:4.2cqw 5cqw;
+    transform:translateY(3cqh);opacity:0;transition:transform .6s .25s cubic-bezier(.2,.7,.2,1),opacity .6s .25s}
+  .sheet.open .info{transform:none;opacity:1}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .info h2{font-size:7.6cqw;color:var(--brown);line-height:1.05}
+  .info .p{font-size:7.8cqw;font-weight:700;color:var(--gold)}
+  .ing-label{font-size:2.6cqw;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin:2.6cqw 0 1.6cqw}
+  .chips{display:flex;flex-wrap:wrap;gap:1.4cqw}
+  .chips span{font-size:3.1cqw;color:var(--brown);background:#fff;border:.3cqw solid rgba(191,157,104,.5);
+    padding:.9cqw 2.4cqw;border-radius:999px}
+  .sound{position:absolute;top:3.2cqh;right:4.9cqw;width:10cqw;height:10cqw;z-index:2;
+    border-radius:50%;border:.35cqw solid var(--gold);background:#fff0d9;font-size:4.2cqw;cursor:pointer}
+
+  .lang{position:absolute;top:0;inset-inline-end:0;border:2px solid var(--gold);background:var(--card);
+    color:var(--brown);font:700 14px "Tajawal","Josefin Sans",sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+  header{position:relative;padding-top:34px}
+  .brand{font-family:"Great Vibes",cursive;font-size:30px;color:var(--brown);margin-bottom:6px}
+  [dir=rtl] .brand,[dir=rtl] .script{font-family:"Tajawal",sans-serif;font-weight:700}
+  [dir=rtl] .script{font-size:34px;margin-top:6px}
+  [dir=rtl] h1{font-family:"Tajawal",sans-serif;letter-spacing:0}
+  [dir=rtl] .item{text-align:right}
+  [dir=rtl] .name,[dir=rtl] .info h2,[dir=rtl] .chips span,[dir=rtl] .sec-title{font-family:"Tajawal",sans-serif}
+  [dir=rtl] .tag,[dir=rtl] .ing-label{letter-spacing:0;font-family:"Tajawal",sans-serif}
+  
+  [dir=rtl] .back{font-family:"Tajawal",sans-serif}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <button class="lang" id="lang">العربية</button>
+    <div class="brand" id="brand">Sukkar Café</div>
+    <div class="tag" data-en="Freshly made with love" data-ar="نحضّره طازج وبحب"></div>
+    <h1 data-en="DESSERT" data-ar="حلا"></h1>
+    <div class="script" data-en="Special Menu" data-ar="المنيو المميز"></div>
+    <div class="hint" data-en="Tap any dessert to see it 👆" data-ar="اضغط على أي صنف وشوفه 👆"></div>
+  </header>
+  <main id="menu"></main>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="stage">
+    <video id="vid" playsinline muted loop preload="auto"></video>
+    <div class="missing" id="missing"><div><b id="missEmoji">🍰</b><span data-en="Video not added yet — put it in the videos folder as" data-ar="الفيديو مو موجود للحين — حطه في مجلد videos باسم"></span><br><span id="missFile" dir="ltr"></span></div></div>
+    <button class="back" id="back" data-en="← Back to menu" data-ar="رجوع للمنيو →"></button>
+    <button class="sound" id="sound" aria-label="Sound">🔇</button>
+    <div class="info">
+      <div class="row"><h2 id="iName"></h2><div class="p" id="iPrice"></div></div>
+      <div class="ing-label" data-en="Ingredients" data-ar="المكونات"></div>
+      <div class="chips" id="iIng"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== غيّر اسم الكافيه هنا =====
+const CAFE = { en: "Sukkar Café", ar: "سُكّر كافيه" };
+
+const MENU = [
+  { en: "Bakery", ar: "المخبوزات", icon: "🥐", items: [
+    { en: "Croissant", ar: "كرواسون", price: "$5", file: "croissant.mp4", emoji: "🥐",
+      ingEn: ["Butter croissant", "Flaky golden layers", "Honey drizzle"],
+      ingAr: ["كرواسون زبدة", "طبقات ذهبية هشة", "عسل"] },
+    { en: "Bakery", ar: "بيكري", price: "$5", file: "bakery.mp4", emoji: "🥮",
+      ingEn: ["Puff pastry layers", "Fresh cream", "Caramel drizzle"],
+      ingAr: ["طبقات باف باستري", "كريمة طازجة", "صوص كراميل"] },
+    { en: "Bread Blueberry", ar: "خبز البلوبيري", price: "$5", file: "bread-blueberry.mp4", emoji: "🫐",
+      ingEn: ["Blueberry loaf", "Fresh blueberries", "Blueberry sauce"],
+      ingAr: ["خبز البلوبيري", "بلوبيري طازج", "صوص بلوبيري"] },
+    { en: "Crunchy Bread", ar: "خبز مقرمش", price: "$5", file: "crunchy-bread.mp4", emoji: "🍞",
+      ingEn: ["Toasted sweet bread", "Sugar crust", "Chocolate drizzle"],
+      ingAr: ["خبز حلو محمّص", "قشرة سكر", "صوص شوكولاتة"] },
+    { en: "Mini Bread Extra", ar: "ميني بريد إكسترا", price: "$7", file: "mini-bread-extra.mp4", emoji: "🥯",
+      ingEn: ["Mini brioche buns", "Butter", "Warm chocolate sauce"],
+      ingAr: ["ميني بريوش", "زبدة", "صوص شوكولاتة دافي"] },
+  ]},
+  { en: "Cakes", ar: "الكيك", icon: "🍰", items: [
+    { en: "Vanilla Cake", ar: "كيك الفانيلا", price: "$5", file: "vanilla-cake.mp4", emoji: "🍰",
+      ingEn: ["Soft vanilla sponge", "Vanilla bean cream", "Fresh butter", "Eggs", "Milk", "Sugar"],
+      ingAr: ["إسفنج فانيلا", "كريمة فانيلا", "زبدة طازجة", "بيض", "حليب", "سكر"] },
+    { en: "Chocolate Cake", ar: "كيك الشوكولاتة", price: "$5", file: "chocolate-cake.mp4", emoji: "🍫",
+      ingEn: ["Chocolate sponge", "Chocolate cream", "Chocolate ganache"],
+      ingAr: ["إسفنج شوكولاتة", "كريمة شوكولاتة", "جاناش شوكولاتة"] },
+    { en: "Cherry Cake", ar: "كيك الكرز", price: "$5", file: "cherry-cake.mp4", emoji: "🍒",
+      ingEn: ["Vanilla sponge", "Cherry cream", "Cherry sauce"],
+      ingAr: ["إسفنج فانيلا", "كريمة كرز", "صوص كرز"] },
+    { en: "Blueberry Cake", ar: "كيك البلوبيري", price: "$5", file: "blueberry-cake.mp4", emoji: "🫐",
+      ingEn: ["Vanilla sponge", "Blueberry cream", "Blueberry sauce"],
+      ingAr: ["إسفنج فانيلا", "كريمة بلوبيري", "صوص بلوبيري"] },
+    { en: "Strawberry Cake", ar: "كيك الفراولة", price: "$7", file: "strawberry-cake.mp4", emoji: "🍓",
+      ingEn: ["Vanilla sponge", "Strawberry cream", "Fresh strawberry", "Strawberry sauce"],
+      ingAr: ["إسفنج فانيلا", "كريمة فراولة", "فراولة طازجة", "صوص فراولة"] },
+  ]},
+  { en: "Donuts", ar: "الدونات", icon: "🍩", items: [
+    { en: "Donut Mix", ar: "دونات مكس", price: "$5", file: "donut-mix.mp4", emoji: "🍩",
+      ingEn: ["Fluffy donut", "Vanilla glaze", "Rainbow sprinkles"],
+      ingAr: ["دونات طري", "جليز فانيلا", "سبرنكلز ملونة"] },
+    { en: "Chocolate Donut", ar: "دونات شوكولاتة", price: "$5", file: "chocolate-donut.mp4", emoji: "🍫",
+      ingEn: ["Fluffy donut", "Chocolate glaze"], ingAr: ["دونات طري", "جليز شوكولاتة"] },
+    { en: "Cherry Donut", ar: "دونات كرز", price: "$5", file: "cherry-donut.mp4", emoji: "🍒",
+      ingEn: ["Fluffy donut", "Cherry glaze"], ingAr: ["دونات طري", "جليز كرز"] },
+    { en: "Blueberry Donut", ar: "دونات بلوبيري", price: "$5", file: "blueberry-donut.mp4", emoji: "🫐",
+      ingEn: ["Fluffy donut", "Blueberry glaze"], ingAr: ["دونات طري", "جليز بلوبيري"] },
+    { en: "Strawberry Donut", ar: "دونات فراولة", price: "$7", file: "strawberry-donut.mp4", emoji: "🍓",
+      ingEn: ["Fluffy donut", "Strawberry glaze"], ingAr: ["دونات طري", "جليز فراولة"] },
+  ]},
+];
+
+let lang = "en";
+try { lang = localStorage.getItem("menuLang") || "en"; } catch(e) {}
+let current = null;
+
+const menu = document.getElementById("menu");
+function renderMenu(){
+  menu.innerHTML = "";
+  MENU.forEach(sec => {
+    const s = document.createElement("section");
+    s.innerHTML = `<div class="sec-title"><span>${sec.icon}</span>${sec[lang]}</div>`;
+    sec.items.forEach(it => {
+      const b = document.createElement("button");
+      b.className = "item";
+      b.innerHTML = `<div class="thumb"><img src="thumbs/${it.file.replace('.mp4','.jpg')}" alt="" loading="lazy"></div>
+        <span class="name">${it[lang]}</span><span class="dots"></span><span class="price">${it.price}</span>`;
+      b.addEventListener("click", () => openItem(it));
+      s.appendChild(b);
+    });
+    menu.appendChild(s);
+  });
+}
+function fillItem(it){
+  document.getElementById("iName").textContent = it[lang];
+  document.getElementById("iPrice").textContent = it.price;
+  document.getElementById("iIng").innerHTML = (lang === "ar" ? it.ingAr : it.ingEn).map(x => `<span>${x}</span>`).join("");
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.dataset[lang]);
+  document.getElementById("brand").textContent = CAFE[lang];
+  document.getElementById("lang").textContent = lang === "ar" ? "English" : "العربية";
+  document.title = CAFE[lang];
+  renderMenu();
+  if (current) fillItem(current);
+}
+document.getElementById("lang").addEventListener("click", () => {
+  lang = lang === "ar" ? "en" : "ar";
+  try { localStorage.setItem("menuLang", lang); } catch(e) {}
+  applyLang();
+});
+
+const sheet = document.getElementById("sheet"), vid = document.getElementById("vid");
+const missing = document.getElementById("missing"), soundBtn = document.getElementById("sound");
+
+function openItem(it){
+  current = it;
+  fillItem(it);
+  document.getElementById("missFile").textContent = it.file;
+  document.getElementById("missEmoji").textContent = it.emoji;
+  missing.style.display = "none";
+  vid.style.display = "";
+  vid.poster = "thumbs/" + it.file.replace(".mp4", "-poster.jpg");
+  vid.src = "videos/" + it.file;
+  sheet.classList.add("open");
+  vid.play().catch(() => {});
+  history.pushState({item: it.en}, "");
+}
+vid.addEventListener("error", () => { if (!vid.getAttribute("src")) return; vid.style.display = "none"; missing.style.display = "grid"; });
+
+function closeItem(){
+  current = null;
+  sheet.classList.remove("open");
+  setTimeout(() => { vid.pause(); vid.removeAttribute("src"); vid.load(); }, 350);
+}
+document.getElementById("back").addEventListener("click", () => history.back());
+window.addEventListener("popstate", () => { if (sheet.classList.contains("open")) closeItem(); });
+
+soundBtn.addEventListener("click", () => {
+  vid.muted = !vid.muted;
+  soundBtn.textContent = vid.muted ? "🔇" : "🔊";
+  vid.play().catch(() => {});
+});
+
+applyLang();
+</script>
+</body>
+</html>
