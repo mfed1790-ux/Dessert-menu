@@ -88,6 +88,8 @@
   .sheet.open .info{transform:none;opacity:1}
   .info .top{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw}
   .info h4{font-size:6.3cqw;color:#8a6a3c;line-height:1.05;font-weight:700}
+  .info .kc{font-size:3.4cqw;color:#a0855a;margin-top:.6cqh;font-weight:600}
+  .info .kc:empty{display:none}
   .info .p{font-size:6.3cqw;font-weight:700;color:var(--gold);white-space:nowrap}
   .ing-label{font-size:2.6cqw;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin:2.6cqw 0 1.6cqw}
   [dir=rtl] .ing-label{letter-spacing:0;font-size:3.2cqw}
@@ -120,6 +122,7 @@
     <button class="sound" id="sound" aria-label="Sound">🔇</button>
     <div class="info">
       <div class="top"><h4 id="iName"></h4><div class="p" id="iPrice"></div></div>
+      <div class="kc" id="iKcal"></div>
       <div class="ing-label" data-en="Ingredients" data-ar="المكونات"></div>
       <div class="chips" id="iIng"></div>
     </div>
@@ -132,41 +135,7 @@ const CAFE = { en: "Drizzle", ar: "Drizzle" };
 
 // ===== المنيو — السعر بالريال =====
 const MENU = [
-  { id: "bakery", en: "Bakery", ar: "المخبوزات", icon: "croissant", items: [
-    { en: "Croissant", ar: "كرواسون", price: 14, file: "croissant", emoji: "🥐",
-      noteEn: "Honey drizzle", noteAr: "مع العسل",
-      ingEn: ["Butter croissant", "Flaky golden layers", "Honey drizzle"], ingAr: ["كرواسون زبدة", "طبقات ذهبية هشة", "عسل"] },
-    { en: "Bakery", ar: "بيكري", price: 16, file: "bakery", emoji: "🥮",
-      noteEn: "Caramel & cream", noteAr: "كراميل وكريمة",
-      ingEn: ["Puff pastry layers", "Fresh cream", "Caramel drizzle"], ingAr: ["طبقات باف باستري", "كريمة طازجة", "صوص كراميل"] },
-    { en: "Bread Blueberry", ar: "خبز البلوبيري", price: 15, file: "bread-blueberry", emoji: "🫐",
-      noteEn: "Blueberry sauce", noteAr: "صوص بلوبيري",
-      ingEn: ["Blueberry loaf", "Fresh blueberries", "Blueberry sauce"], ingAr: ["خبز البلوبيري", "بلوبيري طازج", "صوص بلوبيري"] },
-    { en: "Crunchy Bread", ar: "خبز مقرمش", price: 15, file: "crunchy-bread", emoji: "🍞",
-      noteEn: "Chocolate drizzle", noteAr: "صوص شوكولاتة",
-      ingEn: ["Toasted sweet bread", "Sugar crust", "Chocolate drizzle"], ingAr: ["خبز حلو محمّص", "قشرة سكر", "صوص شوكولاتة"] },
-    { en: "Mini Bread Extra", ar: "ميني بريد إكسترا", price: 19, file: "mini-bread-extra", emoji: "🥯",
-      noteEn: "Warm chocolate", noteAr: "شوكولاتة دافية",
-      ingEn: ["Mini brioche buns", "Butter", "Warm chocolate sauce"], ingAr: ["ميني بريوش", "زبدة", "صوص شوكولاتة دافي"] },
-  ]},
-  { id: "cakes", en: "Cakes", ar: "الكيك", icon: "vanilla-cake", items: [
-    { en: "Vanilla Cake", ar: "كيك الفانيلا", price: 22, file: "vanilla-cake", emoji: "🍰",
-      noteEn: "Vanilla cream", noteAr: "كريمة فانيلا",
-      ingEn: ["Soft vanilla sponge", "Vanilla bean cream", "Fresh butter", "Eggs", "Milk", "Sugar"], ingAr: ["إسفنج فانيلا", "كريمة فانيلا", "زبدة طازجة", "بيض", "حليب", "سكر"] },
-    { en: "Chocolate Cake", ar: "كيك الشوكولاتة", price: 24, file: "chocolate-cake", emoji: "🍫",
-      noteEn: "Chocolate ganache", noteAr: "جاناش شوكولاتة",
-      ingEn: ["Chocolate sponge", "Chocolate cream", "Chocolate ganache"], ingAr: ["إسفنج شوكولاتة", "كريمة شوكولاتة", "جاناش شوكولاتة"] },
-    { en: "Cherry Cake", ar: "كيك الكرز", price: 24, file: "cherry-cake", emoji: "🍒",
-      noteEn: "Cherry sauce", noteAr: "صوص كرز",
-      ingEn: ["Vanilla sponge", "Cherry cream", "Cherry sauce"], ingAr: ["إسفنج فانيلا", "كريمة كرز", "صوص كرز"] },
-    { en: "Blueberry Cake", ar: "كيك البلوبيري", price: 24, file: "blueberry-cake", emoji: "🫐",
-      noteEn: "Blueberry sauce", noteAr: "صوص بلوبيري",
-      ingEn: ["Vanilla sponge", "Blueberry cream", "Blueberry sauce"], ingAr: ["إسفنج فانيلا", "كريمة بلوبيري", "صوص بلوبيري"] },
-    { en: "Strawberry Cake", ar: "كيك الفراولة", price: 26, file: "strawberry-cake", emoji: "🍓",
-      noteEn: "Strawberry sauce", noteAr: "صوص فراولة",
-      ingEn: ["Vanilla sponge", "Strawberry cream", "Fresh strawberry", "Strawberry sauce"], ingAr: ["إسفنج فانيلا", "كريمة فراولة", "فراولة طازجة", "صوص فراولة"] },
-  ]},
-  { id: "coffee", en: "Coffee", ar: "القهوة", icon: "espresso", iconEmoji: "☕", items: [
+  { id: "coffee", en: "Coffee", ar: "القهوة", icon: "espresso", items: [
     { en: "Espresso", ar: "إسبريسو", price: 11, file: "espresso", emoji: "☕",
       noteEn: "Double shot", noteAr: "شوت دبل",
       ingEn: ["Specialty espresso beans", "Double shot", "Golden crema"], ingAr: ["بن مختص", "شوت دبل", "كريما ذهبية"] },
@@ -179,6 +148,40 @@ const MENU = [
     { en: "Cold Brew", ar: "كولد برو", price: 18, file: "cold-brew", emoji: "🧊",
       noteEn: "Slow-steeped, over ice", noteAr: "منقوع ببطء على ثلج",
       ingEn: ["Specialty beans", "Steeped 18 hours", "Ice"], ingAr: ["بن مختص", "منقوع 18 ساعة", "ثلج"] },
+    { en: "Hot Chocolate", ar: "هوت شوكليت", price: 18, file: "hot-chocolate", emoji: "🍫",
+      noteEn: "Rich & velvety", noteAr: "كثيف وناعم",
+      ingEn: ["Rich dark chocolate", "Steamed milk", "Velvety & warm"], ingAr: ["شوكولاتة داكنة", "حليب مبخّر", "كثيف ودافي"] },
+  ]},
+  { id: "winter", en: "Winter Sweets", ar: "حلا الشتا", icon: "lava-cake", items: [
+    { en: "Matilda Cake", ar: "كيكة ماتيلدا", price: 26, file: "matilda-cake", kcal: 650, emoji: "🍫",
+      noteEn: "Drowned in chocolate", noteAr: "غرقانة شوكولاتة",
+      ingEn: ["Moist chocolate cake", "Chocolate fudge layers", "Warm chocolate sauce"], ingAr: ["كيك شوكولاتة رطب", "طبقات فدج شوكولاتة", "صوص شوكولاتة دافي"] },
+    { en: "Lava Cake", ar: "كيكة البركان", price: 27, file: "lava-cake", kcal: 480, emoji: "🌋",
+      noteEn: "Molten chocolate centre", noteAr: "قلبها شوكولاتة سايحة",
+      ingEn: ["Dark chocolate cake", "Molten chocolate centre", "Hot chocolate sauce"], ingAr: ["كيك شوكولاتة داكنة", "قلب شوكولاتة سايح", "صوص شوكولاتة حار"] },
+    { en: "Sticky Toffee Pudding", ar: "ستيكي توفي بودنق", price: 26, file: "sticky-toffee", kcal: 610, emoji: "🍮",
+      noteEn: "Warm toffee sauce", noteAr: "صوص توفي حار",
+      ingEn: ["Warm date sponge", "Toffee sauce", "Vanilla ice cream"], ingAr: ["كيك تمر دافي", "صوص توفي", "آيس كريم فانيلا"] },
+    { en: "Warm Brownie", ar: "براونيز حار", price: 25, file: "warm-brownie", kcal: 560, emoji: "🍨",
+      noteEn: "With ice cream", noteAr: "مع آيس كريم",
+      ingEn: ["Fudgy chocolate brownie", "Vanilla ice cream", "Hot chocolate sauce"], ingAr: ["براونيز شوكولاتة", "آيس كريم فانيلا", "صوص شوكولاتة حار"] },
+    { en: "Churros", ar: "تشوروز", price: 22, file: "churros", kcal: 450, emoji: "🥖",
+      noteEn: "Hot chocolate drizzle", noteAr: "مع شوكولاتة حارة",
+      ingEn: ["Golden churros", "Cinnamon sugar", "Hot chocolate sauce"], ingAr: ["تشوروز ذهبي", "سكر وقرفة", "صوص شوكولاتة حار"] },
+  ]},
+  { id: "bakery", en: "Bakery", ar: "المخبوزات", icon: "bread-blueberry", items: [
+    { en: "Bakery", ar: "بيكري", price: 16, file: "bakery", kcal: 410, emoji: "🥮",
+      noteEn: "Caramel & cream", noteAr: "كراميل وكريمة",
+      ingEn: ["Puff pastry layers", "Fresh cream", "Caramel drizzle"], ingAr: ["طبقات باف باستري", "كريمة طازجة", "صوص كراميل"] },
+    { en: "Bread Blueberry", ar: "خبز البلوبيري", price: 15, file: "bread-blueberry", kcal: 340, emoji: "🫐",
+      noteEn: "Blueberry sauce", noteAr: "صوص بلوبيري",
+      ingEn: ["Blueberry loaf", "Fresh blueberries", "Blueberry sauce"], ingAr: ["خبز البلوبيري", "بلوبيري طازج", "صوص بلوبيري"] },
+    { en: "Crunchy Bread", ar: "خبز مقرمش", price: 15, file: "crunchy-bread", kcal: 360, emoji: "🍞",
+      noteEn: "Chocolate drizzle", noteAr: "صوص شوكولاتة",
+      ingEn: ["Toasted sweet bread", "Sugar crust", "Chocolate drizzle"], ingAr: ["خبز حلو محمّص", "قشرة سكر", "صوص شوكولاتة"] },
+    { en: "Mini Bread Extra", ar: "ميني بريد إكسترا", price: 19, file: "mini-bread-extra", kcal: 430, emoji: "🥯",
+      noteEn: "Warm chocolate", noteAr: "شوكولاتة دافية",
+      ingEn: ["Mini brioche buns", "Butter", "Warm chocolate sauce"], ingAr: ["ميني بريوش", "زبدة", "صوص شوكولاتة دافي"] },
   ]},
 ];
 
@@ -186,6 +189,7 @@ let lang = "en";
 try { lang = localStorage.getItem("menuLang") || "en"; } catch (e) {}
 let current = null;
 const $ = id => document.getElementById(id);
+const kcal = n => lang === "ar" ? `${n} سعرة` : `${n} kcal`;
 const price = n => lang === "ar" ? `${n} ر.س` : `${n} SAR`;
 const img = (file, emoji) => `${emoji || ""}<img src="cards/${file}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
 
@@ -195,7 +199,7 @@ function render() {
   $("menu").innerHTML = MENU.map(s => `<section id="${s.id}"><h2 class="serif">${s[lang]}</h2>` +
     s.items.map((it, k) => `<button class="row" data-s="${s.id}" data-k="${k}">
       <div class="pic">${img(it.file, it.emoji)}</div>
-      <div><h3 class="serif">${it[lang]}</h3><p>${lang === "ar" ? it.noteAr : it.noteEn}</p><em>${price(it.price)}</em></div>
+      <div><h3 class="serif">${it[lang]}</h3><p>${lang === "ar" ? it.noteAr : it.noteEn}${it.kcal ? ` · ${kcal(it.kcal)}` : ""}</p><em>${price(it.price)}</em></div>
     </button>`).join("") + `</section>`).join("");
   document.querySelectorAll(".tab").forEach(t => t.onclick = () => $(t.dataset.go).scrollIntoView({ behavior: "smooth" }));
   document.querySelectorAll(".row").forEach(r => {
@@ -213,6 +217,7 @@ const tabSpy = new IntersectionObserver(es => es.forEach(e => {
 function fillItem(it) {
   $("iName").textContent = it[lang];
   $("iPrice").textContent = price(it.price);
+  $("iKcal").textContent = it.kcal ? `🔥 ${kcal(it.kcal)}` : "";
   $("iIng").innerHTML = (lang === "ar" ? it.ingAr : it.ingEn).map(x => `<span>${x}</span>`).join("");
 }
 function applyLang() {
