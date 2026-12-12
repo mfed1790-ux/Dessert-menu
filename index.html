@@ -1,261 +1,301 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Drizzle — Desserts &amp; Specialty Coffee</title>
-<meta name="theme-color" content="#3b2818">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دريزل · حلا وقهوة</title>
+<meta name="claude:search" content="An Arabic interactive dessert and coffee menu for a brand called Drizzle (دريزل). Chocolate sauce pours over the animated logo, guests pick a mood, tap items to watch short videos with price and calories, get a coffee pairing, and build a dessert-and-coffee box that closes before sending the order on WhatsApp. Warm cream and chocolate palette.">
+<meta name="theme-color" content="#2a140b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Josefin+Sans:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Aref+Ruqaa:wght@700&family=Great+Vibes&family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#f6ead8;--card:#fff7ea;--ink:#4a3420;--gold:#bf9d68;--soft:#9a7a52;--line:#e3cfae}
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:"Josefin Sans","Tajawal",Arial,sans-serif}
-  .serif{font-family:"Playfair Display",Georgia,serif}
-  [dir=rtl] .serif,[dir=rtl] body{font-family:"Tajawal",Arial,sans-serif}
-  .wrap{max-width:520px;margin:0 auto;position:relative}
+:root{--bg:#f6ead8;--card:#fff7ea;--ink:#3a1d12;--choc:#2a140b;--gold:#c98a3c;--soft:#8a6a4e;--line:#e7d3b3}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.7 Amiri,serif,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;position:relative;padding-bottom:110px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-  /* HERO */
-  .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#3b2818}
-  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .hero::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(40,24,10,.6) 0%,rgba(40,24,10,0) 32%,rgba(40,24,10,0) 55%,var(--bg) 100%)}
-  .lang{position:absolute;top:max(18px,env(safe-area-inset-top));inset-inline-end:18px;z-index:3;
-    border:1.5px solid rgba(255,247,234,.8);background:rgba(40,24,10,.25);color:#fff7ea;backdrop-filter:blur(6px);
-    font:600 13px "Tajawal","Josefin Sans",sans-serif;padding:8px 15px;border-radius:999px;cursor:pointer}
-  .brand{position:absolute;top:64px;left:0;right:0;text-align:center;z-index:2;color:#fff7ea;animation:fade 1.2s .2s both}
-  .brand small{display:block;font:600 11px/1 "Josefin Sans",sans-serif;letter-spacing:.45em;opacity:.9}
-  [dir=rtl] .brand small{letter-spacing:.1em;font-family:"Tajawal",sans-serif;font-size:14px}
-  .brand h1{font-size:66px;font-weight:400;font-style:italic;margin-top:12px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
-  [dir=rtl] .brand h1{font-style:normal;font-weight:700;font-size:58px}
-  .cta{position:absolute;bottom:64px;left:0;right:0;text-align:center;z-index:2;animation:fade 1.2s .6s both}
-  .cta b{display:block;font-size:32px;font-weight:400}
-  [dir=rtl] .cta b{font-weight:700;font-size:28px}
-  .cta a{display:inline-block;margin-top:16px;font:600 13px "Josefin Sans","Tajawal",sans-serif;letter-spacing:.2em;color:var(--ink);
-    text-decoration:none;border:1.5px solid var(--ink);padding:13px 24px;border-radius:999px}
-  [dir=rtl] .cta a{letter-spacing:0;font-size:15px}
-  .cta a span{display:inline-block;animation:bob 1.6s infinite}
+/* HERO */
+.hero{position:relative;height:92svh;min-height:560px;overflow:hidden;background:var(--choc)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,20,11,.75) 0%,rgba(42,20,11,.15) 40%,rgba(42,20,11,0) 60%,var(--bg) 100%)}
+.logo{position:absolute;top:44px;left:0;right:0;z-index:2;text-align:center}
+.logo svg{width:min(78%,360px);overflow:visible}
+.logo .lg{animation:rise 1.2s .2s cubic-bezier(.2,.8,.3,1) both}.logo .lt{animation:fade 1s 1s both}@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.92)}}
+.logo small{display:block;color:#f6ead8;font-weight:400;font-size:15px;letter-spacing:.08em;margin-top:-6px;opacity:0;animation:fade .8s 1.6s forwards}
+.cta{position:absolute;bottom:56px;left:0;right:0;text-align:center;z-index:2;animation:fade 1s 1.8s both}
+.cta b{display:block;font:700 32px Amiri;color:var(--ink)}
+.cta a{display:inline-block;margin-top:14px;font-weight:400;font-size:15px;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);padding:12px 24px;border-radius:999px}
+.cta a span{display:inline-block;animation:bob 1.6s infinite}
 
-  /* TABS */
-  .tabs{position:sticky;top:0;z-index:5;background:rgba(246,234,216,.95);backdrop-filter:blur(8px);
-    display:flex;justify-content:center;gap:18px;padding:14px 8px 12px;border-bottom:1px solid var(--line)}
-  .tab{text-align:center;font:600 12px "Josefin Sans","Tajawal",sans-serif;color:var(--soft);cursor:pointer;border:0;background:none}
-  [dir=rtl] .tab{font-size:13px}
-  .tab i{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;overflow:hidden;
-    border:2px solid #fff;background:#ead7b9;font-size:26px;font-style:normal;transition:border-color .25s,transform .25s}
-  .tab img{width:100%;height:100%;object-fit:cover}
-  .tab.on{color:var(--ink)} .tab.on i{border-color:var(--ink);transform:scale(1.06)}
+/* MOOD */
+.mood{padding:8px 18px 4px}
+.mood h2{font:700 32px Amiri;padding:0 4px 10px}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mb{background:var(--card);border-radius:18px;padding:12px 4px;text-align:center;font-weight:400;font-size:13px;border:1.5px solid transparent;box-shadow:0 8px 18px -14px rgba(58,29,18,.6);transition:.2s}
+.mb i{display:block;font-style:normal;font-size:26px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.mb.on{border-color:var(--ink);background:#fff}.mb.on i{transform:translateY(-4px) scale(1.15)}
 
-  /* LIST */
-  section{scroll-margin-top:100px;padding-bottom:6px}
-  h2{font-size:32px;font-weight:400;font-style:italic;padding:30px 22px 6px}
-  [dir=rtl] h2{font-style:normal;font-weight:700;font-size:28px}
-  .row{display:flex;gap:16px;align-items:center;width:100%;padding:13px 22px;border:0;background:none;color:inherit;
-    font:inherit;text-align:start;cursor:pointer;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
-  .row.in{opacity:1;transform:none}
-  .row:active .pic{transform:scale(.96)}
-  .pic{width:116px;height:116px;border-radius:22px;flex:none;overflow:hidden;position:relative;
-    box-shadow:0 10px 24px rgba(74,52,32,.18);background:linear-gradient(135deg,#ecd6b4,#d9b98a);
-    display:grid;place-items:center;font-size:44px;transition:transform .2s}
-  .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .pic::after{content:"▶";position:absolute;bottom:8px;inset-inline-end:8px;width:26px;height:26px;border-radius:50%;
-    background:rgba(255,247,234,.9);color:var(--ink);font-size:10px;display:grid;place-items:center;font-family:Arial}
-  .row h3{font-size:22px;font-weight:400}
-  [dir=rtl] .row h3{font-weight:700;font-size:20px}
-  .row p{font-size:13px;color:var(--soft);margin-top:4px}
-  .row em{display:inline-block;margin-top:10px;font:700 14px "Josefin Sans","Tajawal",sans-serif;color:#fff7ea;
-    background:var(--ink);padding:6px 12px;border-radius:999px;font-style:normal}
-  footer{text-align:center;padding:36px 20px 50px;color:var(--soft);font-size:13px}
-  footer b{display:block;font-size:26px;font-weight:400;font-style:italic;color:var(--ink);margin-bottom:6px}
+/* TABS */
+.tabs{position:sticky;top:0;z-index:5;background:rgba(246,234,216,.95);backdrop-filter:blur(8px);display:flex;justify-content:center;gap:18px;padding:12px 8px 10px;border-bottom:1px solid var(--line);margin-top:14px}
+.tab{text-align:center;font-weight:400;font-size:13px;color:var(--soft)}
+.tab i{width:58px;height:58px;border-radius:50%;display:block;margin:0 auto 5px;overflow:hidden;border:2px solid #fff;background:#ead7b9;transition:.25s}
+.tab img{width:100%;height:100%;object-fit:cover}
+.tab.on{color:var(--ink)}.tab.on i{border-color:var(--ink);transform:scale(1.06)}
 
-  /* ITEM SHEET */
-  .sheet{position:fixed;inset:0;z-index:10;display:flex;justify-content:center;align-items:center;background:var(--bg);
-    opacity:0;pointer-events:none;transition:opacity .35s}
-  .sheet.open{opacity:1;pointer-events:auto}
-  .stage{position:relative;width:min(100vw,100dvh*9/16,520px);aspect-ratio:9/16;overflow:hidden;background:#d9c3a0;container-type:size}
-  .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-  .sheet.open .stage video{transform:scale(1)}
-  .missing{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:40px;color:var(--ink);font-size:16px;line-height:1.7}
-  .missing b{display:block;font-size:64px;margin-bottom:8px}
-  .back{position:absolute;top:3.2cqh;left:4.9cqw;width:32cqw;height:5.1cqh;z-index:2;border:.35cqw solid var(--gold);
-    background:#fff0d9;color:#8a6a3c;font:700 3.1cqw "Josefin Sans","Tajawal",sans-serif;border-radius:999px;cursor:pointer}
-  .sound{position:absolute;top:3.2cqh;right:4.9cqw;width:10cqw;height:10cqw;z-index:2;border-radius:50%;
-    border:.35cqw solid var(--gold);background:#fff0d9;font-size:4.2cqw;cursor:pointer}
-  .info{position:absolute;left:4.9cqw;width:90.2cqw;top:74.6cqh;height:21.6cqh;z-index:2;background:#fff0d9;
-    border:.45cqw solid var(--gold);border-radius:4.8cqw;padding:4.2cqw 5cqw;transform:translateY(3cqh);opacity:0;
-    transition:transform .6s .25s cubic-bezier(.2,.7,.2,1),opacity .6s .25s}
-  .sheet.open .info{transform:none;opacity:1}
-  .info .top{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw}
-  .info h4{font-size:6.3cqw;color:#8a6a3c;line-height:1.05;font-weight:700}
-  .info .kc{font-size:3.4cqw;color:#a0855a;margin-top:.6cqh;font-weight:600}
-  .info .kc:empty{display:none}
-  .info .p{font-size:6.3cqw;font-weight:700;color:var(--gold);white-space:nowrap}
-  .ing-label{font-size:2.6cqw;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin:2.6cqw 0 1.6cqw}
-  [dir=rtl] .ing-label{letter-spacing:0;font-size:3.2cqw}
-  .chips{display:flex;flex-wrap:wrap;gap:1.4cqw}
-  .chips span{font-size:3.1cqw;color:#8a6a3c;background:#fff;border:.3cqw solid rgba(191,157,104,.5);padding:.9cqw 2.4cqw;border-radius:999px}
+/* LIST */
+section{scroll-margin-top:100px}
+h3.sec{font:700 32px Amiri;letter-spacing:.5px;padding:26px 22px 4px}
+.row{display:flex;gap:16px;align-items:center;width:100%;padding:12px 22px;text-align:start;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s,filter .3s}
+.row.in{opacity:1;transform:none}
+.row.dim{opacity:.32;filter:grayscale(.6)}
+.pic{width:112px;height:112px;border-radius:22px;flex:none;overflow:hidden;position:relative;box-shadow:0 10px 24px rgba(58,29,18,.2);background:#e5cfae}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pic .play{position:absolute;bottom:7px;left:7px;width:26px;height:26px;border-radius:50%;background:rgba(255,247,234,.92);font-size:10px;display:grid;place-items:center;font-family:Arial}
+.row h4{font:700 22px Amiri;letter-spacing:.2px;line-height:1.25}
+.row p{font-size:13.5px;color:var(--soft);margin-top:2px}
+.tags{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.price{font-weight:400;font-size:14px;color:#fff7ea;background:var(--ink);padding:5px 12px;border-radius:999px}
+.kc{font-weight:400;font-size:12.5px;color:var(--gold);background:#fff3e0;padding:4px 10px;border-radius:999px}
+/* pour on tap */
+.pour{position:absolute;inset:0;pointer-events:none}
+.pour .st{position:absolute;left:50%;top:0;width:10px;margin-left:-5px;height:0;border-radius:0 0 8px 8px;background:linear-gradient(90deg,#1f0e08,#5a2e1c,#1f0e08);animation:st .45s ease-in forwards,st2 .3s .6s ease-in forwards}
+.pour .pl{position:absolute;left:50%;top:50%;width:58%;aspect-ratio:1.2;transform:translate(-50%,-50%) scale(0);border-radius:48% 52% 45% 55%;background:radial-gradient(#5a2e1c,#2a130b 60%,transparent 72%);mix-blend-mode:multiply;animation:pl .6s .35s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes st{to{height:50%}}@keyframes st2{to{top:50%;height:0}}@keyframes pl{to{transform:translate(-50%,-50%) scale(1)}}
+footer{text-align:center;padding:30px 20px 20px;color:var(--soft);font-size:13px}
+footer b{display:block;font:700 40px 'Aref Ruqaa';color:var(--ink)}
 
-  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+/* SHEET */
+.sheet{position:fixed;inset:0;z-index:10;display:flex;justify-content:center;align-items:center;background:var(--choc);opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet.open{opacity:1;pointer-events:auto}
+.stage{position:relative;width:min(100vw,100dvh*9/16,520px);aspect-ratio:9/16;overflow:hidden;background:#d9c3a0;container-type:size}
+.stage video,.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .poster{animation:kb 9s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1)}}
+.back{position:absolute;top:3.2cqh;left:4.9cqw;z-index:3;width:32cqw;height:5.1cqh;background:#fff0d9;border:.35cqw solid var(--gold);color:var(--ink);font-weight:400;font-size:3.4cqw;border-radius:999px}
+.info{position:absolute;left:5cqw;right:5cqw;top:74.6cqh;bottom:3.6cqh;z-index:2;display:flex;flex-direction:column;justify-content:center;background:#fff7ea;border:.4cqw solid var(--gold);border-radius:4.5cqw;padding:2.4cqw 4cqw;transform:translateY(4cqh);opacity:0;transition:transform .6s .25s cubic-bezier(.2,.7,.2,1),opacity .6s .25s}
+.sheet.open .info{transform:none;opacity:1}
+.info .top{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw}
+.info h5{font:700 6cqw Amiri;line-height:1.15}
+.info .p{font-weight:700;font-size:5cqw;color:var(--gold);white-space:nowrap}
+.info .k{font-size:3.3cqw;color:var(--soft);font-weight:400;margin-top:.3cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:none}
+.acts{display:flex;gap:2cqw;margin-top:2.2cqw}
+.pair{display:flex;align-items:center;gap:1.6cqw;flex:1 1 auto;min-width:0;background:var(--ink);color:#fff7ea;border-radius:999px;padding:0 3cqw 0 1.2cqw;height:9cqw;text-align:start;font-size:3.1cqw;white-space:nowrap;overflow:hidden}
+.pair img{width:6.6cqw;height:6.6cqw;border-radius:50%;object-fit:cover;flex:none}
+.pair span{overflow:hidden;text-overflow:ellipsis}
+.pair .pl2{margin-inline-start:auto;flex:none;font-weight:700}
+.add{flex:1 1 auto;height:9cqw;border-radius:999px;background:var(--gold);color:#fff;font-weight:700;font-size:3.6cqw;white-space:nowrap;padding:0 3cqw}
+
+/* FAB + BOX */
+.fab{position:fixed;bottom:16px;left:50%;transform:translate(-50%,150%);z-index:8;width:min(488px,calc(100% - 28px));background:var(--ink);color:#fff7ea;border-radius:22px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 30px -14px rgba(42,20,11,.9);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.fab.on{transform:translate(-50%,0)}
+.fab .bx{position:relative;font-size:28px}
+.fab .n{position:absolute;top:-6px;left:-10px;background:var(--gold);font-size:11px;font-weight:400;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center}
+.fab .t{flex:1;text-align:start;line-height:1.25}.fab .t b{font-size:16px}.fab .t small{display:block;opacity:.75;font-size:12px}
+.fab .go{background:#fff7ea;color:var(--ink);border-radius:14px;padding:9px 14px;font-weight:400;font-size:14px}
+.fab.bump{animation:bump .5s}@keyframes bump{30%{transform:translate(-50%,-8px) scale(1.03)}}
+.scrim{position:fixed;inset:0;z-index:11;background:rgba(42,20,11,.45);opacity:0;pointer-events:none;transition:.3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.bsheet{position:fixed;left:0;right:0;bottom:0;z-index:12;max-width:520px;margin:0 auto;background:var(--bg);border-radius:30px 30px 0 0;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,1,.3,1);max-height:92vh;overflow:auto;padding:6px 0 24px}
+.bsheet.on{transform:none}
+.grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:8px auto}
+.bh{padding:4px 22px}.bh h2{font:400 24px Amiri}.bh p{color:var(--soft);font-size:13.5px}
+.combo{display:flex;gap:8px;padding:10px 18px 0;overflow-x:auto}
+.combo button{flex:none;background:var(--card);border:1.5px dashed var(--gold);border-radius:16px;padding:8px 12px;font-weight:400;font-size:13px;text-align:start}
+.combo small{display:block;color:var(--soft);font-weight:500}
+.gbox{position:relative;margin:14px auto 6px;width:min(300px,78%);aspect-ratio:1;perspective:900px}
+.tray{position:absolute;inset:0;border-radius:20px;background:#fff7ea;border:10px solid var(--ink);box-shadow:inset 0 6px 14px rgba(0,0,0,.16),0 18px 30px -16px rgba(42,20,11,.8);display:grid;gap:6px;padding:8px}
+.slot{border-radius:12px;background:#efe0c8 center/cover;box-shadow:inset 0 2px 4px rgba(0,0,0,.12);animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+.slot.cup{border-radius:50%}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.lid{position:absolute;inset:-4px;border-radius:22px;background:var(--choc);display:grid;place-items:center;transform-origin:50% 0;transform:rotateX(100deg);opacity:0;transition:transform .9s cubic-bezier(.3,1.2,.5,1),opacity .2s;box-shadow:0 20px 30px -14px rgba(42,20,11,.9);overflow:hidden}
+.gbox.closed .lid{transform:none;opacity:1}
+.lid b{font:700 54px 'Aref Ruqaa';color:#e2b46a;position:relative;z-index:2}
+.lid:before{content:"";position:absolute;left:0;right:0;top:0;height:30%;background:radial-gradient(circle at 20% 100%,#5a2e1c 18%,transparent 19%) 0 0/50px 100%,linear-gradient(#5a2e1c,#5a2e1c) top/100% 40% no-repeat}
+.lid:after{content:"";position:absolute;top:0;bottom:0;left:46%;width:8%;background:var(--gold)}
+.lid b{padding:0 10px;background:var(--choc);border-radius:10px}
+.sizes{text-align:center;color:var(--soft);font-size:12.5px}
+.rows{margin:10px 16px;border:2px dashed var(--line);border-radius:22px;padding:6px}
+.r{display:flex;align-items:center;gap:10px;padding:8px}
+.r img{width:46px;height:46px;border-radius:14px;object-fit:cover}
+.r .nm{flex:1;font-weight:400;font-size:14px;line-height:1.3}.r .nm small{display:block;color:var(--soft);font-weight:500}
+.q{display:flex;align-items:center;background:var(--card);border-radius:14px}.q button{width:34px;height:36px;font-size:18px;font-weight:400}.q span{min-width:18px;text-align:center;font-weight:400}
+.sum{display:flex;justify-content:space-between;padding:4px 24px;font-size:15px}.sum b{font-size:18px}
+.big{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 16px 0;width:calc(100% - 32px);height:52px;border-radius:18px;font-weight:400;font-size:16px;text-decoration:none}
+.close-b{background:var(--ink);color:#fff7ea}.wa{background:#1f8f55;color:#fff}
+.nudge{margin:8px 16px 0;background:#fff3e0;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:400;color:var(--ink)}
+.empty{padding:20px;text-align:center;color:var(--soft)}
+.fly{position:fixed;z-index:20;width:64px;height:64px;border-radius:50%;object-fit:cover;pointer-events:none;transition:all .7s cubic-bezier(.5,-.3,.7,1);box-shadow:0 10px 20px rgba(42,20,11,.4)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(4px)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
     <video src="cards/hero.mp4" poster="cards/hero.jpg" autoplay muted loop playsinline></video>
-    <button class="lang" id="lang">العربية</button>
-    <div class="brand"><small data-en="EST. 2026 · DESSERT & COFFEE" data-ar="حلا وقهوة"></small><h1 class="serif" id="brand"></h1></div>
-    <div class="cta"><b class="serif" data-en="Watch it pour." data-ar="شوفه وهو ينصب"></b>
-      <a href="#menu"><span data-en="EXPLORE THE MENU ↓" data-ar="شوف المنيو ↓"></span></a></div>
+    <div class="logo">
+      <svg viewBox="0 0 400 260" id="logo" aria-label="دريزل">
+        <defs>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d79a"/><stop offset=".45" stop-color="#c98a3c"/><stop offset=".55" stop-color="#ffe9bd"/><stop offset="1" stop-color="#a8692a"/></linearGradient>
+          <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="m2"><text x="200" y="165" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="140" fill="#fff">دريزل</text></mask>
+          <filter id="ds"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity=".45"/></filter>
+        </defs>
+        <g class="lg" filter="url(#ds)"><text x="200" y="165" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="140" fill="url(#g2)">دريزل</text></g>
+        <rect x="-140" y="30" width="90" height="190" fill="url(#sh)" mask="url(#m2)" transform="skewX(-20)"><animate attributeName="x" values="-140;560" dur="3s" begin="1.2s" repeatCount="indefinite"/></rect>
+        <text class="lt" x="200" y="238" text-anchor="middle" font-family="Great Vibes" font-size="50" fill="#e2b46a">Drizzle</text>
+      </svg>
+      <small>حلا وقهوة · ينصب قدامك</small>
+    </div>
+    <div class="cta"><b>شوفه وهو ينصب</b><a href="#mood"><span>افتح المنيو ↓</span></a></div>
+  </div>
+
+  <div class="mood" id="mood">
+    <h2>وش مزاجك اليوم؟</h2>
+    <div class="moods" id="moods"></div>
   </div>
   <nav class="tabs" id="tabs"></nav>
   <main id="menu"></main>
-  <footer><b class="serif" id="brand2"></b><span data-en="Tap any item to watch it" data-ar="اضغط على أي صنف وشوفه"></span></footer>
+  <footer><b>دريزل</b>اضغط على أي صنف وشوفه ينصب · السعرات تقريبية</footer>
 </div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
   <div class="stage">
+    <img class="poster" id="poster" alt="">
     <video id="vid" playsinline muted loop preload="auto"></video>
-    <div class="missing" id="missing"><div><b id="missEmoji"></b><span data-en="Video coming soon" data-ar="الفيديو قريباً"></span></div></div>
-    <button class="back" id="back" data-en="← Back to menu" data-ar="رجوع للمنيو →"></button>
-    <button class="sound" id="sound" aria-label="Sound">🔇</button>
+    <button class="back" id="back">← رجوع للمنيو</button>
     <div class="info">
-      <div class="top"><h4 id="iName"></h4><div class="p" id="iPrice"></div></div>
-      <div class="kc" id="iKcal"></div>
-      <div class="ing-label" data-en="Ingredients" data-ar="المكونات"></div>
+      <div class="top"><h5 id="iName"></h5><div class="p" id="iPrice"></div></div>
+      <div class="k" id="iKcal"></div>
       <div class="chips" id="iIng"></div>
+      <div class="acts"><div id="iPair" style="display:contents"></div><button class="add" id="iAdd">📦 أضف للبوكس</button></div>
     </div>
   </div>
 </div>
 
+<button class="fab" id="fab"><span class="bx">📦<span class="n" id="cnt">٠</span></span><span class="t"><b id="tot"></b><small id="tkc"></small></span><span class="go">شوف البوكس</span></button>
+<div class="scrim" id="scrim"></div>
+<div class="bsheet" id="bsheet"></div>
+
 <script>
-// ===== اسم الكافيه =====
-const CAFE = { en: "Drizzle", ar: "Drizzle" };
+{
+// رقم واتساب دريزل بالصيغة الدولية بدون + (مثال: 9665xxxxxxxx). فاضي = يختار الزبون المحادثة
+const WHATSAPP = '';
 
-// ===== المنيو — السعر بالريال =====
 const MENU = [
-  { id: "coffee", en: "Coffee", ar: "القهوة", icon: "espresso", items: [
-    { en: "Espresso", ar: "إسبريسو", price: 11, file: "espresso", emoji: "☕",
-      noteEn: "Double shot", noteAr: "شوت دبل",
-      ingEn: ["Specialty espresso beans", "Double shot", "Golden crema"], ingAr: ["بن مختص", "شوت دبل", "كريما ذهبية"] },
-    { en: "Latte", ar: "لاتيه", price: 17, file: "latte", emoji: "☕",
-      noteEn: "Latte art", noteAr: "مع رسمة قلب",
-      ingEn: ["Espresso", "Steamed milk", "Silky foam"], ingAr: ["إسبريسو", "حليب مبخّر", "رغوة ناعمة"] },
-    { en: "V60", ar: "V60", price: 19, file: "v60", emoji: "🫖",
-      noteEn: "Pour-over", noteAr: "تقطير يدوي",
-      ingEn: ["Single-origin beans", "Hand pour-over", "Hot or iced"], ingAr: ["بن محصول واحد", "تقطير يدوي", "حار أو بارد"] },
-    { en: "Cold Brew", ar: "كولد برو", price: 18, file: "cold-brew", emoji: "🧊",
-      noteEn: "Slow-steeped, over ice", noteAr: "منقوع ببطء على ثلج",
-      ingEn: ["Specialty beans", "Steeped 18 hours", "Ice"], ingAr: ["بن مختص", "منقوع 18 ساعة", "ثلج"] },
-    { en: "Hot Chocolate", ar: "هوت شوكليت", price: 18, file: "hot-chocolate", emoji: "🍫",
-      noteEn: "Rich & velvety", noteAr: "كثيف وناعم",
-      ingEn: ["Rich dark chocolate", "Steamed milk", "Velvety & warm"], ingAr: ["شوكولاتة داكنة", "حليب مبخّر", "كثيف ودافي"] },
-  ]},
-  { id: "winter", en: "Winter Sweets", ar: "حلا الشتا", icon: "lava-cake", items: [
-    { en: "Matilda Cake", ar: "كيكة ماتيلدا", price: 26, file: "matilda-cake", kcal: 650, emoji: "🍫",
-      noteEn: "Drowned in chocolate", noteAr: "غرقانة شوكولاتة",
-      ingEn: ["Moist chocolate cake", "Chocolate fudge layers", "Warm chocolate sauce"], ingAr: ["كيك شوكولاتة رطب", "طبقات فدج شوكولاتة", "صوص شوكولاتة دافي"] },
-    { en: "Lava Cake", ar: "كيكة البركان", price: 27, file: "lava-cake", kcal: 480, emoji: "🌋",
-      noteEn: "Molten chocolate centre", noteAr: "قلبها شوكولاتة سايحة",
-      ingEn: ["Dark chocolate cake", "Molten chocolate centre", "Hot chocolate sauce"], ingAr: ["كيك شوكولاتة داكنة", "قلب شوكولاتة سايح", "صوص شوكولاتة حار"] },
-    { en: "Sticky Toffee Pudding", ar: "ستيكي توفي بودنق", price: 26, file: "sticky-toffee", kcal: 610, emoji: "🍮",
-      noteEn: "Warm toffee sauce", noteAr: "صوص توفي حار",
-      ingEn: ["Warm date sponge", "Toffee sauce", "Vanilla ice cream"], ingAr: ["كيك تمر دافي", "صوص توفي", "آيس كريم فانيلا"] },
-    { en: "Warm Brownie", ar: "براونيز حار", price: 25, file: "warm-brownie", kcal: 560, emoji: "🍨",
-      noteEn: "With ice cream", noteAr: "مع آيس كريم",
-      ingEn: ["Fudgy chocolate brownie", "Vanilla ice cream", "Hot chocolate sauce"], ingAr: ["براونيز شوكولاتة", "آيس كريم فانيلا", "صوص شوكولاتة حار"] },
-    { en: "Churros", ar: "تشوروز", price: 22, file: "churros", kcal: 450, emoji: "🥖",
-      noteEn: "Hot chocolate drizzle", noteAr: "مع شوكولاتة حارة",
-      ingEn: ["Golden churros", "Cinnamon sugar", "Hot chocolate sauce"], ingAr: ["تشوروز ذهبي", "سكر وقرفة", "صوص شوكولاتة حار"] },
-  ]},
-  { id: "bakery", en: "Bakery", ar: "المخبوزات", icon: "bread-blueberry", items: [
-    { en: "Bakery", ar: "بيكري", price: 16, file: "bakery", kcal: 410, emoji: "🥮",
-      noteEn: "Caramel & cream", noteAr: "كراميل وكريمة",
-      ingEn: ["Puff pastry layers", "Fresh cream", "Caramel drizzle"], ingAr: ["طبقات باف باستري", "كريمة طازجة", "صوص كراميل"] },
-    { en: "Bread Blueberry", ar: "خبز البلوبيري", price: 15, file: "bread-blueberry", kcal: 340, emoji: "🫐",
-      noteEn: "Blueberry sauce", noteAr: "صوص بلوبيري",
-      ingEn: ["Blueberry loaf", "Fresh blueberries", "Blueberry sauce"], ingAr: ["خبز البلوبيري", "بلوبيري طازج", "صوص بلوبيري"] },
-    { en: "Crunchy Bread", ar: "خبز مقرمش", price: 15, file: "crunchy-bread", kcal: 360, emoji: "🍞",
-      noteEn: "Chocolate drizzle", noteAr: "صوص شوكولاتة",
-      ingEn: ["Toasted sweet bread", "Sugar crust", "Chocolate drizzle"], ingAr: ["خبز حلو محمّص", "قشرة سكر", "صوص شوكولاتة"] },
-    { en: "Mini Bread Extra", ar: "ميني بريد إكسترا", price: 19, file: "mini-bread-extra", kcal: 430, emoji: "🥯",
-      noteEn: "Warm chocolate", noteAr: "شوكولاتة دافية",
-      ingEn: ["Mini brioche buns", "Butter", "Warm chocolate sauce"], ingAr: ["ميني بريوش", "زبدة", "صوص شوكولاتة دافي"] },
-  ]},
+ { id:'coffee', ar:'القهوة', icon:'espresso', items:[
+  { id:'espresso', ar:'إسبريسو', price:11, kcal:10, note:'شوت دبل', ing:['بن مختص','شوت دبل','كريما ذهبية'], m:'c' },
+  { id:'latte', ar:'لاتيه', price:17, kcal:190, note:'مع رسمة قلب', ing:['إسبريسو','حليب كامل الدسم مبخّر','رغوة ناعمة'], m:'c' },
+  { id:'v60', ar:'V60', price:19, kcal:5, note:'تقطير يدوي', ing:['بن محصول واحد','تقطير يدوي','حار أو بارد'], m:'c l' },
+  { id:'cold-brew', ar:'كولد برو', price:18, kcal:5, note:'منقوع ببطء على ثلج', ing:['بن مختص','منقوع ١٨ ساعة','ثلج'], m:'c l' },
+  { id:'hot-chocolate', ar:'هوت شوكليت', price:18, kcal:320, note:'كثيف وناعم', ing:['شوكولاتة داكنة','حليب مبخّر','كثيف ودافي'], m:'s w' },
+ ]},
+ { id:'winter', ar:'حلا الشتا', icon:'lava-cake', items:[
+  { id:'matilda-cake', ar:'كيكة ماتيلدا', price:26, kcal:650, note:'غرقانة شوكولاتة', ing:['كيك شوكولاتة رطب','طبقات فدج','صوص شوكولاتة دافي'], m:'s w', pair:'latte' },
+  { id:'lava-cake', ar:'كيكة البركان', price:27, kcal:480, note:'تنفتح وينزل منها الصوص', ing:['كيك شوكولاتة داكنة','قلب شوكولاتة سايح','صوص شوكولاتة حار'], m:'s w', pair:'espresso' },
+  { id:'sticky-toffee', ar:'ستيكي توفي بودنق', price:26, kcal:610, note:'صوص توفي حار', ing:['كيك تمر دافي','صوص توفي','آيس كريم فانيلا'], m:'s w', pair:'v60' },
+  { id:'warm-brownie', ar:'براونيز حار', price:25, kcal:560, note:'مع آيس كريم', ing:['براونيز شوكولاتة','آيس كريم فانيلا','صوص شوكولاتة حار'], m:'s w', pair:'cold-brew' },
+  { id:'churros', ar:'تشوروز', price:22, kcal:450, note:'مع شوكولاتة حارة', ing:['تشوروز ذهبي','سكر وقرفة','صوص شوكولاتة حار'], m:'s', pair:'hot-chocolate' },
+ ]},
+ { id:'bakery', ar:'المخبوزات', icon:'cinnamon-danish', items:[
+  { id:'cinnamon-danish', ar:'دنش القرفة', price:16, kcal:240, note:'قرفة ودوامات زبدة', ing:['عجينة دنش بالزبدة','قرفة وسكر بني','جليز فانيلا'], m:'l w', pair:'v60', poster:1 },
+  { id:'pecan-caramel-danish', ar:'بيكان وكراميل', price:18, kcal:290, note:'كراميل مملّح يسيل', ing:['دنش مقرمش','بيكان محمّص','كراميل مملّح'], m:'s', pair:'cold-brew', poster:1 },
+  { id:'crunchy-bread', ar:'خبز مقرمش', price:15, kcal:360, note:'صوص شوكولاتة', ing:['خبز حلو محمّص','قشرة سكر','صوص شوكولاتة'], m:'s', pair:'espresso' },
+  { id:'mini-bread-extra', ar:'ميني بريد إكسترا', price:19, kcal:430, note:'شوكولاتة دافية', ing:['ميني بريوش','زبدة','صوص شوكولاتة دافي'], m:'w', pair:'latte' },
+ ]},
 ];
+const MOODS=[['s','🍫','شوكولاتة'],['w','🔥','شي دافي'],['l','🌿','خفيف'],['c','☕','قهوة بس']];
+const COMBOS=[
+ {name:'بوكس الشلة',sub:'٤ حلا + ٤ قهوة',items:{'lava-cake':1,'matilda-cake':1,'warm-brownie':1,'churros':1,'latte':2,'v60':1,'cold-brew':1}},
+ {name:'بوكس لشخصين',sub:'٢ حلا + ٢ قهوة',items:{'lava-cake':1,'sticky-toffee':1,'latte':1,'espresso':1}},
+ {name:'بوكس الصباح',sub:'مخبوزات + قهوة',items:{'cinnamon-danish':1,'pecan-caramel-danish':1,'crunchy-bread':1,'latte':1,'v60':1}},
+];
+const ALL=MENU.flatMap(s=>s.items.map(i=>({...i,sec:s.id})));
+const byId=id=>ALL.find(i=>i.id===id);
+const $=id=>document.getElementById(id);
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const card=i=>`cards/${i.id}.jpg`;
+let mood=null,cur=null,box={},closed=false;
 
-let lang = "en";
-try { lang = localStorage.getItem("menuLang") || "en"; } catch (e) {}
-let current = null;
-const $ = id => document.getElementById(id);
-const kcal = n => lang === "ar" ? `${n} سعرة` : `${n} kcal`;
-const price = n => lang === "ar" ? `${n} ر.س` : `${n} SAR`;
-const img = (file, emoji) => `${emoji || ""}<img src="cards/${file}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
 
-function render() {
-  $("tabs").innerHTML = MENU.map((s, i) =>
-    `<button class="tab ${i ? "" : "on"}" data-go="${s.id}"><i>${img(s.icon, s.iconEmoji)}</i>${s[lang]}</button>`).join("");
-  $("menu").innerHTML = MENU.map(s => `<section id="${s.id}"><h2 class="serif">${s[lang]}</h2>` +
-    s.items.map((it, k) => `<button class="row" data-s="${s.id}" data-k="${k}">
-      <div class="pic">${img(it.file, it.emoji)}</div>
-      <div><h3 class="serif">${it[lang]}</h3><p>${lang === "ar" ? it.noteAr : it.noteEn}${it.kcal ? ` · ${kcal(it.kcal)}` : ""}</p><em>${price(it.price)}</em></div>
-    </button>`).join("") + `</section>`).join("");
-  document.querySelectorAll(".tab").forEach(t => t.onclick = () => $(t.dataset.go).scrollIntoView({ behavior: "smooth" }));
-  document.querySelectorAll(".row").forEach(r => {
-    r.onclick = () => openItem(MENU.find(s => s.id === r.dataset.s).items[r.dataset.k]);
-    io.observe(r);
-  });
-  MENU.forEach(s => tabSpy.observe($(s.id)));
+
+function render(){
+ $('moods').innerHTML=MOODS.map(([k,e,t])=>`<button class="mb ${mood===k?'on':''}" data-m="${k}"><i>${e}</i>${t}</button>`).join('');
+ $('tabs').innerHTML=MENU.map((s,i)=>`<button class="tab ${i?'':'on'}" data-go="${s.id}"><i><img src="${'cards/'+s.icon+'.jpg'}" alt=""></i>${s.ar}</button>`).join('');
+ $('menu').innerHTML=MENU.map(s=>`<section id="${s.id}"><h3 class="sec">${s.ar}</h3>`+s.items.map(i=>`<button class="row ${mood&&!i.m.includes(mood)?'dim':''}" data-id="${i.id}">
+   <div class="pic"><img src="${card(i)}" alt="" loading="lazy"><span class="play">▶</span></div>
+   <div><h4>${i.ar}</h4><p>${i.note}</p><div class="tags"><span class="price">${ar(i.price)} ر.س</span><span class="kc">🔥 ${ar(i.kcal)} سعرة</span></div></div>
+  </button>`).join('')+`</section>`).join('');
+ document.querySelectorAll('.row').forEach(r=>io.observe(r));
+ MENU.forEach(s=>spy.observe($(s.id)));
 }
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.go===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
-const tabSpy = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.go === e.target.id));
-}), { rootMargin: "-45% 0px -50% 0px" });
+function openItem(i,row){
+ if(row){const p=row.querySelector('.pic');const d=document.createElement('div');d.className='pour';d.innerHTML='<span class="st"></span><span class="pl"></span>';p.appendChild(d);setTimeout(()=>d.remove(),1400)}
+ setTimeout(()=>{
+  cur=i;$('iName').textContent=i.ar;$('iPrice').textContent=ar(i.price)+' ر.س';$('iKcal').textContent='🔥 '+ar(i.kcal)+' سعرة · '+i.ing.join(' · ');
+  $('iIng').innerHTML='';
+  const p=i.pair&&byId(i.pair);
+  $('iPair').innerHTML=p?`<button class="pair" data-pair="${p.id}"><img src="${card(p)}" alt=""><span>☕ ${p.ar} ${ar(p.price)} ر.س</span><span class="pl2">+</span></button>`:'';
+  const v=$('vid'),po=$('poster');po.src=`thumbs/${i.id}-poster.jpg`;po.onerror=()=>{po.src=card(i)};
+  v.style.display='';v.src=`videos/${i.id}.mp4`;v.play().catch(()=>{});
+  $('sheet').classList.add('open');history.pushState({i:i.id},'');
+ },row?650:0);
+}
+$('vid').addEventListener('error',()=>{$('vid').style.display='none'});
+function closeItem(){cur=null;$('sheet').classList.remove('open');setTimeout(()=>{const v=$('vid');v.pause();v.removeAttribute('src');v.load()},350)}
+$('back').onclick=()=>history.back();
+addEventListener('popstate',()=>{if($('sheet').classList.contains('open'))closeItem()});
 
-function fillItem(it) {
-  $("iName").textContent = it[lang];
-  $("iPrice").textContent = price(it.price);
-  $("iKcal").textContent = it.kcal ? `🔥 ${kcal(it.kcal)}` : "";
-  $("iIng").innerHTML = (lang === "ar" ? it.ingAr : it.ingEn).map(x => `<span>${x}</span>`).join("");
+// ---- box
+function totals(){let n=0,p=0,k=0,c=0,s=0;for(const[id,q]of Object.entries(box)){const i=byId(id);n+=q;p+=i.price*q;k+=i.kcal*q;i.sec==='coffee'?c+=q:s+=q}return{n,p,k,c,s}}
+function add(id,q,fromEl){box[id]=(box[id]||0)+q;if(box[id]<=0)delete box[id];closed=false;
+ if(fromEl&&q>0){const r=fromEl.getBoundingClientRect(),f=$('fab').getBoundingClientRect(),d=document.createElement('img');d.src=card(byId(id));d.className='fly';d.style.left=(r.left+r.width/2-32)+'px';d.style.top=(r.top+r.height/2-32)+'px';document.body.appendChild(d);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.left=(f.right-56)+'px';d.style.top=(f.top+6)+'px';d.style.width=d.style.height='28px';d.style.opacity=.3}));setTimeout(()=>{d.remove();fab(true)},720)}
+ else fab(true);
+ if($('bsheet').classList.contains('on'))renderBox();}
+function fab(b){const{n,p,k}=totals(),f=$('fab');f.classList.toggle('on',n>0);$('cnt').textContent=ar(n);$('tot').textContent=ar(p)+' ر.س';$('tkc').textContent=ar(n)+' أصناف · '+ar(k)+' سعرة';if(b){f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}}
+function wa(){const{p}=totals();const t='هلا دريزل 👋 أبغى أطلب بوكس:\n'+Object.entries(box).map(([id,q])=>`• ${q} × ${byId(id).ar}`).join('\n')+`\nالمجموع: ${p} ر.س`;return`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`}
+function renderBox(){
+ const{n,p,k,c,s}=totals();
+ const units=[];Object.entries(box).forEach(([id,q])=>{for(let x=0;x<q;x++)units.push(byId(id))});
+ const size=n<=4?4:n<=9?9:16,cols=Math.sqrt(size),shown=units.slice(0,size);
+ const slots=shown.map((i,x)=>`<span class="slot ${i.sec==='coffee'?'cup':''}" style="background-image:url(${card(i)});animation-delay:${x*40}ms"></span>`).join('')+Array.from({length:size-shown.length},()=>'<span class="slot" style="opacity:.4"></span>').join('');
+ $('bsheet').innerHTML=`<div class="grab"></div><div class="bh"><h2>📦 بوكس دريزل</h2><p>حلا وقهوة في بوكس واحد، نسكّره لك ونرسله</p></div>
+  <div class="combo">${COMBOS.map((b,x)=>`<button data-combo="${x}">${b.name}<small>${b.sub}</small></button>`).join('')}</div>
+  ${n?`<div class="gbox ${closed?'closed':''}" id="gbox"><div class="tray" style="grid-template-columns:repeat(${cols},1fr)">${slots}</div><div class="lid"><b>دريزل</b></div></div><div class="sizes">بوكس ${ar(size)} قطع${n>16?' (+'+ar(n-16)+')':''}</div>`:''}
+  ${n&&s&&!c?`<div class="nudge">☕ الحلا أحلى مع قهوة… ضيف وحدة للبوكس؟</div>`:''}
+  ${n&&c&&!s?`<div class="nudge">🍫 قهوتك تبي معها حلا… شوف حلا الشتا؟</div>`:''}
+  <div class="rows">${n?Object.entries(box).map(([id,q])=>{const i=byId(id);return`<div class="r"><img src="${card(i)}" alt=""><div class="nm">${i.ar}<small>${ar(i.price*q)} ر.س · ${ar(i.kcal*q)} سعرة</small></div><div class="q"><button data-bq="${id}" data-d="1">+</button><span>${ar(q)}</span><button data-bq="${id}" data-d="-1">−</button></div></div>`}).join(''):'<p class="empty">البوكس فاضي… اختار بوكس جاهز من فوق أو أضف من المنيو 😋</p>'}</div>
+  <div class="sum"><span>السعرات</span><span>${ar(k)} سعرة</span></div>
+  <div class="sum"><span>المجموع</span><b>${ar(p)} ر.س</b></div>
+  ${n?(closed?`<a class="big wa" target="_blank" rel="noopener" href="${wa()}">💬 أرسل الطلب واتساب</a>`:`<button class="big close-b" data-close>🎀 سكّر البوكس</button>`):''}`;
 }
-function applyLang() {
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.dataset[lang]);
-  $("brand").textContent = $("brand2").textContent = CAFE[lang];
-  $("lang").textContent = lang === "ar" ? "English" : "العربية";
-  document.title = CAFE[lang];
-  render();
-  if (current) fillItem(current);
-}
-$("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; try { localStorage.setItem("menuLang", lang); } catch (e) {} applyLang(); };
+function openBox(){renderBox();$('scrim').classList.add('on');$('bsheet').classList.add('on')}
+function hideBox(){$('scrim').classList.remove('on');$('bsheet').classList.remove('on')}
 
-const sheet = $("sheet"), vid = $("vid"), missing = $("missing");
-function openItem(it) {
-  current = it;
-  fillItem(it);
-  $("missEmoji").textContent = it.emoji;
-  missing.style.display = "none";
-  vid.style.display = "";
-  vid.poster = `thumbs/${it.file}-poster.jpg`;
-  vid.src = `videos/${it.file}.mp4`;
-  sheet.classList.add("open");
-  vid.play().catch(() => {});
-  history.pushState({ item: it.en }, "");
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,.scrim');if(!t)return;
+ if(t.id==='scrim')return hideBox();
+ if(t.dataset.m){mood=mood===t.dataset.m?null:t.dataset.m;render();if(mood){const f=document.querySelector('.row:not(.dim)');f&&f.scrollIntoView({behavior:'smooth',block:'center'})}return}
+ if(t.dataset.go)return $(t.dataset.go).scrollIntoView({behavior:'smooth'});
+ if(t.classList.contains('row'))return openItem(byId(t.dataset.id),t);
+ if(t.id==='iAdd'){const i=cur;history.back();setTimeout(()=>add(i.id,1,document.querySelector(`.row[data-id="${i.id}"] .pic`)),380);return}
+ if(t.dataset.pair){add(t.dataset.pair,1);t.querySelector('.pl2').textContent='✓';return}
+ if(t.id==='fab')return openBox();
+ if(t.dataset.combo!==undefined){const b=COMBOS[t.dataset.combo];box={...b.items};closed=false;fab(true);renderBox();return}
+ if(t.dataset.bq)return add(t.dataset.bq,+t.dataset.d);
+ if(t.dataset.close!==undefined){closed=true;$('gbox').classList.add('closed');setTimeout(renderBox,950);return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideBox()});
+render();
 }
-vid.addEventListener("error", () => { if (!vid.getAttribute("src")) return; vid.style.display = "none"; missing.style.display = "grid"; });
-function closeItem() {
-  current = null;
-  sheet.classList.remove("open");
-  setTimeout(() => { vid.pause(); vid.removeAttribute("src"); vid.removeAttribute("poster"); vid.load(); }, 350);
-}
-$("back").onclick = () => history.back();
-window.addEventListener("popstate", () => { if (sheet.classList.contains("open")) closeItem(); });
-$("sound").onclick = () => { vid.muted = !vid.muted; $("sound").textContent = vid.muted ? "🔇" : "🔊"; vid.play().catch(() => {}); };
-
-applyLang();
 </script>
 </body>
 </html>
