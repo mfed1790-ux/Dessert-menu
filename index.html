@@ -131,6 +131,14 @@ footer b{display:block;font:700 40px 'Aref Ruqaa';color:var(--ink)}
 .fly{position:fixed;z-index:20;width:64px;height:64px;border-radius:50%;object-fit:cover;pointer-events:none;transition:all .7s cubic-bezier(.5,-.3,.7,1);box-shadow:0 10px 20px rgba(42,20,11,.4)}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes bob{50%{transform:translateY(4px)}}
+.lang{position:absolute;top:14px;left:max(14px,calc(50% - 246px));z-index:9;background:rgba(255,247,234,.92);color:var(--ink);border:1.5px solid var(--gold);border-radius:999px;padding:2px 14px;font:700 15px Amiri,serif;box-shadow:0 6px 14px -8px rgba(42,20,11,.6)}
+.sheet.open~.lang{display:none}
+.bh{display:flex;align-items:flex-start;gap:10px}.bh>div{flex:1}
+.bx-x{flex:none;width:38px;height:38px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);font-size:18px;color:var(--ink)}
+.bsheet .grabbar{position:sticky;top:-6px;z-index:3;background:var(--bg);padding-top:2px}
+.back-m{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.nudge.go{display:block;width:calc(100% - 32px);text-align:start}
+html[lang=en] body{font-family:Amiri,'Playfair Display',serif}
 </style>
 </head>
 <body>
@@ -149,35 +157,36 @@ footer b{display:block;font:700 40px 'Aref Ruqaa';color:var(--ink)}
         <rect x="-140" y="30" width="90" height="190" fill="url(#sh)" mask="url(#m2)" transform="skewX(-20)"><animate attributeName="x" values="-140;560" dur="3s" begin="1.2s" repeatCount="indefinite"/></rect>
         <text class="lt" x="200" y="238" text-anchor="middle" font-family="Great Vibes" font-size="50" fill="#e2b46a">Drizzle</text>
       </svg>
-      <small>حلا وقهوة · ينصب قدامك</small>
+      <small data-t="tag">حلا وقهوة · ينصب قدامك</small>
     </div>
-    <div class="cta"><b>شوفه وهو ينصب</b><a href="#mood"><span>افتح المنيو ↓</span></a></div>
+    <div class="cta"><a href="#mood"><span data-t="open">افتح المنيو ↓</span></a></div>
   </div>
 
   <div class="mood" id="mood">
-    <h2>وش مزاجك اليوم؟</h2>
+    <h2 data-t="moodQ">وش مزاجك اليوم؟</h2>
     <div class="moods" id="moods"></div>
   </div>
   <nav class="tabs" id="tabs"></nav>
   <main id="menu"></main>
-  <footer><b>دريزل</b>اضغط على أي صنف وشوفه ينصب · السعرات تقريبية</footer>
+  <footer><b data-t="brand">دريزل</b><span data-t="foot">اضغط على أي صنف وشوفه ينصب · السعرات تقريبية</span></footer>
 </div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
   <div class="stage">
     <img class="poster" id="poster" alt="">
     <video id="vid" playsinline muted loop preload="auto"></video>
-    <button class="back" id="back">← رجوع للمنيو</button>
+    <button class="back" id="back" data-t="back">← رجوع للمنيو</button>
     <div class="info">
       <div class="top"><h5 id="iName"></h5><div class="p" id="iPrice"></div></div>
       <div class="k" id="iKcal"></div>
       <div class="chips" id="iIng"></div>
-      <div class="acts"><div id="iPair" style="display:contents"></div><button class="add" id="iAdd">📦 أضف للبوكس</button></div>
+      <div class="acts"><div id="iPair" style="display:contents"></div><button class="add" id="iAdd" data-t="add">📦 أضف للبوكس</button></div>
     </div>
   </div>
 </div>
 
-<button class="fab" id="fab"><span class="bx">📦<span class="n" id="cnt">٠</span></span><span class="t"><b id="tot"></b><small id="tkc"></small></span><span class="go">شوف البوكس</span></button>
+<button class="fab" id="fab"><span class="bx">📦<span class="n" id="cnt">٠</span></span><span class="t"><b id="tot"></b><small id="tkc"></small></span><span class="go" data-t="seeBox">شوف البوكس</span></button>
+<button class="lang" id="lang">EN</button>
 <div class="scrim" id="scrim"></div>
 <div class="bsheet" id="bsheet"></div>
 
@@ -187,48 +196,67 @@ footer b{display:block;font:700 40px 'Aref Ruqaa';color:var(--ink)}
 const WHATSAPP = '';
 
 const MENU = [
- { id:'coffee', ar:'القهوة', icon:'espresso', items:[
-  { id:'espresso', ar:'إسبريسو', price:11, kcal:10, note:'شوت دبل', ing:['بن مختص','شوت دبل','كريما ذهبية'], m:'c' },
-  { id:'latte', ar:'لاتيه', price:17, kcal:190, note:'مع رسمة قلب', ing:['إسبريسو','حليب كامل الدسم مبخّر','رغوة ناعمة'], m:'c' },
-  { id:'v60', ar:'V60', price:19, kcal:5, note:'تقطير يدوي', ing:['بن محصول واحد','تقطير يدوي','حار أو بارد'], m:'c l' },
-  { id:'cold-brew', ar:'كولد برو', price:18, kcal:5, note:'منقوع ببطء على ثلج', ing:['بن مختص','منقوع ١٨ ساعة','ثلج'], m:'c l' },
-  { id:'hot-chocolate', ar:'هوت شوكليت', price:18, kcal:320, note:'كثيف وناعم', ing:['شوكولاتة داكنة','حليب مبخّر','كثيف ودافي'], m:'s w' },
+ { id:'coffee', ar:'القهوة', en:'Coffee', icon:'espresso', items:[
+  { id:'espresso', ar:'إسبريسو', en:'Espresso', price:11, kcal:10, note:'شوت دبل', noteEn:'Double shot', ing:['بن مختص','شوت دبل','كريما ذهبية'], ingEn:['Specialty beans','Double shot','Golden crema'], m:'c' },
+  { id:'latte', ar:'لاتيه', en:'Latte', price:17, kcal:190, note:'مع رسمة قلب', noteEn:'With latte-art heart', ing:['إسبريسو','حليب كامل الدسم مبخّر','رغوة ناعمة'], ingEn:['Espresso','Steamed whole milk','Silky foam'], m:'c' },
+  { id:'v60', ar:'V60', en:'V60', price:19, kcal:5, note:'تقطير يدوي', noteEn:'Hand pour-over', ing:['بن محصول واحد','تقطير يدوي','حار أو بارد'], ingEn:['Single-origin beans','Hand pour-over','Hot or iced'], m:'c l' },
+  { id:'cold-brew', ar:'كولد برو', en:'Cold Brew', price:18, kcal:5, note:'منقوع ببطء على ثلج', noteEn:'Slow-steeped, over ice', ing:['بن مختص','منقوع ١٨ ساعة','ثلج'], ingEn:['Specialty beans','Steeped 18 hours','Ice'], m:'c l' },
+  { id:'hot-chocolate', ar:'هوت شوكليت', en:'Hot Chocolate', price:18, kcal:320, note:'كثيف وناعم', noteEn:'Rich & velvety', ing:['شوكولاتة داكنة','حليب مبخّر','كثيف ودافي'], ingEn:['Dark chocolate','Steamed milk','Thick & warm'], m:'s w' },
  ]},
- { id:'winter', ar:'حلا الشتا', icon:'lava-cake', items:[
-  { id:'matilda-cake', ar:'كيكة ماتيلدا', price:26, kcal:650, note:'غرقانة شوكولاتة', ing:['كيك شوكولاتة رطب','طبقات فدج','صوص شوكولاتة دافي'], m:'s w', pair:'latte' },
-  { id:'lava-cake', ar:'كيكة البركان', price:27, kcal:480, note:'تنفتح وينزل منها الصوص', ing:['كيك شوكولاتة داكنة','قلب شوكولاتة سايح','صوص شوكولاتة حار'], m:'s w', pair:'espresso' },
-  { id:'sticky-toffee', ar:'ستيكي توفي بودنق', price:26, kcal:610, note:'صوص توفي حار', ing:['كيك تمر دافي','صوص توفي','آيس كريم فانيلا'], m:'s w', pair:'v60' },
-  { id:'warm-brownie', ar:'براونيز حار', price:25, kcal:560, note:'مع آيس كريم', ing:['براونيز شوكولاتة','آيس كريم فانيلا','صوص شوكولاتة حار'], m:'s w', pair:'cold-brew' },
-  { id:'churros', ar:'تشوروز', price:22, kcal:450, note:'مع شوكولاتة حارة', ing:['تشوروز ذهبي','سكر وقرفة','صوص شوكولاتة حار'], m:'s', pair:'hot-chocolate' },
+ { id:'winter', ar:'حلا الشتاء', en:'Winter Desserts', icon:'lava-cake', items:[
+  { id:'matilda-cake', ar:'كيكة ماتيلدا', en:'Matilda Cake', price:26, kcal:650, note:'غرقانة شوكولاتة', noteEn:'Drowned in chocolate', ing:['كيك شوكولاتة رطب','طبقات فدج','صوص شوكولاتة دافي'], ingEn:['Moist chocolate cake','Fudge layers','Warm chocolate sauce'], m:'s w', pair:'latte' },
+  { id:'lava-cake', ar:'كيكة البركان', en:'Lava Cake', price:27, kcal:480, note:'تنفتح وينزل منها الصوص', noteEn:'Cut it open, the sauce flows out', ing:['كيك شوكولاتة داكنة','قلب شوكولاتة سايح','صوص شوكولاتة حار'], ingEn:['Dark chocolate cake','Molten centre','Hot chocolate sauce'], m:'s w', pair:'espresso' },
+  { id:'cheesecake', ar:'تشيز كيك', en:'Cheesecake', price:24, kcal:430, note:'بصوص الفراولة', noteEn:'With strawberry sauce', ing:['قاعدة بسكويت','طبقة تشيز كيك كريمية','صوص فراولة'], ingEn:['Biscuit base','Creamy cheesecake layer','Strawberry sauce'], m:'l', pair:'v60' },
+  { id:'date-bar', ar:'بار التمر الصحي', en:'Healthy Date Bar', price:19, kcal:280, note:'تمر وزبدة فول سوداني وشوكولاتة', noteEn:'Dates, peanut butter & chocolate', ing:['قاعدة تمر','زبدة فول سوداني','شوكولاتة داكنة'], ingEn:['Date base','Peanut butter','Dark chocolate'], m:'s l', pair:'latte' },
+  { id:'warm-brownie', ar:'براونيز حار', en:'Warm Brownie', price:25, kcal:560, note:'مع آيس كريم', noteEn:'With ice cream', ing:['براونيز شوكولاتة','آيس كريم فانيلا','صوص شوكولاتة حار'], ingEn:['Chocolate brownie','Vanilla ice cream','Hot chocolate sauce'], m:'s w', pair:'cold-brew' },
  ]},
- { id:'bakery', ar:'المخبوزات', icon:'cinnamon-danish', items:[
-  { id:'cinnamon-danish', ar:'دنش القرفة', price:16, kcal:240, note:'قرفة ودوامات زبدة', ing:['عجينة دنش بالزبدة','قرفة وسكر بني','جليز فانيلا'], m:'l w', pair:'v60', poster:1 },
-  { id:'pecan-caramel-danish', ar:'بيكان وكراميل', price:18, kcal:290, note:'كراميل مملّح يسيل', ing:['دنش مقرمش','بيكان محمّص','كراميل مملّح'], m:'s', pair:'cold-brew', poster:1 },
-  { id:'crunchy-bread', ar:'خبز مقرمش', price:15, kcal:360, note:'صوص شوكولاتة', ing:['خبز حلو محمّص','قشرة سكر','صوص شوكولاتة'], m:'s', pair:'espresso' },
-  { id:'mini-bread-extra', ar:'ميني بريد إكسترا', price:19, kcal:430, note:'شوكولاتة دافية', ing:['ميني بريوش','زبدة','صوص شوكولاتة دافي'], m:'w', pair:'latte' },
+ { id:'bakery', ar:'المخبوزات', en:'Bakery', icon:'cinnamon-danish', items:[
+  { id:'cinnamon-danish', ar:'دنش القرفة', en:'Cinnamon Danish', price:16, kcal:240, note:'قرفة ودوامات زبدة', noteEn:'Cinnamon & butter swirls', ing:['عجينة دنش بالزبدة','قرفة وسكر بني','جليز فانيلا'], ingEn:['Butter danish pastry','Cinnamon & brown sugar','Vanilla glaze'], m:'l w', pair:'v60', poster:1 },
+  { id:'pecan-caramel-danish', ar:'بيكان وكراميل', en:'Pecan Caramel Danish', price:18, kcal:290, note:'كراميل مملّح يسيل', noteEn:'Oozing salted caramel', ing:['دنش مقرمش','بيكان محمّص','كراميل مملّح'], ingEn:['Flaky danish','Toasted pecans','Salted caramel'], m:'s', pair:'cold-brew', poster:1 },
+  { id:'crunchy-bread', ar:'خبز مقرمش', en:'Crunchy Bread', price:15, kcal:360, note:'صوص شوكولاتة', noteEn:'Chocolate sauce', ing:['خبز حلو محمّص','قشرة سكر','صوص شوكولاتة'], ingEn:['Toasted sweet bread','Sugar crust','Chocolate sauce'], m:'s', pair:'espresso' },
+  { id:'mini-bread-extra', ar:'ميني بريد إكسترا', en:'Mini Bread Extra', price:19, kcal:430, note:'شوكولاتة دافية', noteEn:'Warm chocolate', ing:['ميني بريوش','زبدة','صوص شوكولاتة دافي'], ingEn:['Mini brioche','Butter','Warm chocolate sauce'], m:'w', pair:'latte' },
  ]},
 ];
-const MOODS=[['s','🍫','شوكولاتة'],['w','🔥','شي دافي'],['l','🌿','خفيف'],['c','☕','قهوة بس']];
+const MOODS=[['s','🍫','شوكولاتة','Chocolate'],['w','🔥','شي دافي','Something warm'],['l','🌿','خفيف','Light'],['c','☕','قهوة بس','Just coffee']];
 const COMBOS=[
- {name:'بوكس الشلة',sub:'٤ حلا + ٤ قهوة',items:{'lava-cake':1,'matilda-cake':1,'warm-brownie':1,'churros':1,'latte':2,'v60':1,'cold-brew':1}},
- {name:'بوكس لشخصين',sub:'٢ حلا + ٢ قهوة',items:{'lava-cake':1,'sticky-toffee':1,'latte':1,'espresso':1}},
- {name:'بوكس الصباح',sub:'مخبوزات + قهوة',items:{'cinnamon-danish':1,'pecan-caramel-danish':1,'crunchy-bread':1,'latte':1,'v60':1}},
+ {name:'بوكس الشلة',en:'Friends Box',sub:[4,4],items:{'lava-cake':1,'matilda-cake':1,'warm-brownie':1,'cheesecake':1,'latte':2,'v60':1,'cold-brew':1}},
+ {name:'بوكس لشخصين',en:'Box for Two',sub:[2,2],items:{'lava-cake':1,'date-bar':1,'latte':1,'espresso':1}},
+ {name:'بوكس الصباح',en:'Morning Box',sub:null,items:{'cinnamon-danish':1,'pecan-caramel-danish':1,'crunchy-bread':1,'latte':1,'v60':1}},
 ];
+const T={
+ ar:{brand:'دريزل',tag:'حلا وقهوة · ينصب قدامك',open:'افتح المنيو ↓',moodQ:'وش مزاجك اليوم؟',foot:'اضغط على أي صنف وشوفه ينصب · السعرات تقريبية',back:'← رجوع للمنيو',add:'📦 أضف للبوكس',seeBox:'شوف البوكس',sar:'ر.س',kcal:'سعرة',items:'أصناف',
+  boxT:'📦 بوكس دريزل',boxS:'حلا وقهوة في بوكس واحد، نسكّره لك ونرسله',pcs:n=>`بوكس ${n} قطع`,nudgeC:'☕ الحلا أحلى مع قهوة… ضيف وحدة من المنيو؟',nudgeS:'🍫 قهوتك تبي معها حلا… شوف حلا الشتاء ←',empty:'البوكس فاضي… اختار بوكس جاهز من فوق أو أضف من المنيو 😋',cal:'السعرات',total:'المجموع',seal:'🎀 سكّر البوكس',send:'💬 أرسل الطلب واتساب',menu:'← رجوع للمنيو',sub:(d,c)=>`${d} حلا + ${c} قهوة`,morning:'مخبوزات + قهوة',
+  wa:(l,p)=>`هلا دريزل 👋 أبغى أطلب بوكس:\n${l}\nالمجموع: ${p} ر.س`,title:'دريزل · حلا وقهوة',lid:'دريزل'},
+ en:{brand:'Drizzle',tag:'Desserts & coffee · poured before your eyes',open:'Open the menu ↓',moodQ:"What's your mood today?",foot:'Tap any item to watch it pour · calories are approximate',back:'← Back to menu',add:'📦 Add to box',seeBox:'View box',sar:'SAR',kcal:'kcal',items:'items',
+  boxT:'📦 Drizzle Box',boxS:'Desserts & coffee in one box — we seal it and send it',pcs:n=>`${n}-piece box`,nudgeC:'☕ Desserts taste better with coffee… add one from the menu?',nudgeS:'🍫 Your coffee needs a dessert… see Winter Desserts →',empty:'Your box is empty… pick a ready-made box above or add from the menu 😋',cal:'Calories',total:'Total',seal:'🎀 Seal the box',send:'💬 Send order on WhatsApp',menu:'← Back to menu',sub:(d,c)=>`${d} desserts + ${c} coffees`,morning:'Pastries + coffee',
+  wa:(l,p)=>`Hi Drizzle 👋 I'd like to order a box:\n${l}\nTotal: ${p} SAR`,title:'Drizzle · Desserts & Coffee',lid:'Drizzle'}
+};
+let lang='ar';try{lang=localStorage.getItem('drz-lang')||'ar'}catch(e){}
+const L=()=>T[lang];
 const ALL=MENU.flatMap(s=>s.items.map(i=>({...i,sec:s.id})));
 const byId=id=>ALL.find(i=>i.id===id);
 const $=id=>document.getElementById(id);
-const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const ar=n=>lang==='ar'?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(n);
+const nm=x=>lang==='ar'?x.ar:x.en;
+const note=i=>lang==='ar'?i.note:i.noteEn;
+const ing=i=>lang==='ar'?i.ing:i.ingEn;
+const pr=n=>lang==='ar'?`${ar(n)} ر.س`:`${n} SAR`;
 const card=i=>`cards/${i.id}.jpg`;
 let mood=null,cur=null,box={},closed=false;
 
-
+function applyLang(){
+ const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';document.title=L().title;
+ document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=L()[e.dataset.t]});
+ $('lang').textContent=lang==='ar'?'EN':'عربي';
+ render();fab(false);if($('bsheet').classList.contains('on'))renderBox();
+}
 
 function render(){
- $('moods').innerHTML=MOODS.map(([k,e,t])=>`<button class="mb ${mood===k?'on':''}" data-m="${k}"><i>${e}</i>${t}</button>`).join('');
- $('tabs').innerHTML=MENU.map((s,i)=>`<button class="tab ${i?'':'on'}" data-go="${s.id}"><i><img src="${'cards/'+s.icon+'.jpg'}" alt=""></i>${s.ar}</button>`).join('');
- $('menu').innerHTML=MENU.map(s=>`<section id="${s.id}"><h3 class="sec">${s.ar}</h3>`+s.items.map(i=>`<button class="row ${mood&&!i.m.includes(mood)?'dim':''}" data-id="${i.id}">
+ $('moods').innerHTML=MOODS.map(([k,e,a,en])=>`<button class="mb ${mood===k?'on':''}" data-m="${k}"><i>${e}</i>${lang==='ar'?a:en}</button>`).join('');
+ $('tabs').innerHTML=MENU.map((s,i)=>`<button class="tab ${i?'':'on'}" data-go="${s.id}"><i><img src="${'cards/'+s.icon+'.jpg'}" alt=""></i>${nm(s)}</button>`).join('');
+ $('menu').innerHTML=MENU.map(s=>`<section id="${s.id}"><h3 class="sec">${nm(s)}</h3>`+s.items.map(i=>`<button class="row ${mood&&!i.m.includes(mood)?'dim':''}" data-id="${i.id}">
    <div class="pic"><img src="${card(i)}" alt="" loading="lazy"><span class="play">▶</span></div>
-   <div><h4>${i.ar}</h4><p>${i.note}</p><div class="tags"><span class="price">${ar(i.price)} ر.س</span><span class="kc">🔥 ${ar(i.kcal)} سعرة</span></div></div>
+   <div><h4>${nm(i)}</h4><p>${note(i)}</p><div class="tags"><span class="price">${pr(i.price)}</span><span class="kc">🔥 ${ar(i.kcal)} ${L().kcal}</span></div></div>
   </button>`).join('')+`</section>`).join('');
  document.querySelectorAll('.row').forEach(r=>io.observe(r));
  MENU.forEach(s=>spy.observe($(s.id)));
@@ -239,10 +267,10 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)docume
 function openItem(i,row){
  if(row){const p=row.querySelector('.pic');const d=document.createElement('div');d.className='pour';d.innerHTML='<span class="st"></span><span class="pl"></span>';p.appendChild(d);setTimeout(()=>d.remove(),1400)}
  setTimeout(()=>{
-  cur=i;$('iName').textContent=i.ar;$('iPrice').textContent=ar(i.price)+' ر.س';$('iKcal').textContent='🔥 '+ar(i.kcal)+' سعرة · '+i.ing.join(' · ');
+  cur=i;$('iName').textContent=nm(i);$('iPrice').textContent=pr(i.price);$('iKcal').textContent='🔥 '+ar(i.kcal)+' '+L().kcal+' · '+ing(i).join(' · ');
   $('iIng').innerHTML='';
   const p=i.pair&&byId(i.pair);
-  $('iPair').innerHTML=p?`<button class="pair" data-pair="${p.id}"><img src="${card(p)}" alt=""><span>☕ ${p.ar} ${ar(p.price)} ر.س</span><span class="pl2">+</span></button>`:'';
+  $('iPair').innerHTML=p?`<button class="pair" data-pair="${p.id}"><img src="${card(p)}" alt=""><span>☕ ${nm(p)} ${pr(p.price)}</span><span class="pl2">+</span></button>`:'';
   const v=$('vid'),po=$('poster');po.src=`thumbs/${i.id}-poster.jpg`;po.onerror=()=>{po.src=card(i)};
   v.style.display='';v.src=`videos/${i.id}.mp4`;v.play().catch(()=>{});
   $('sheet').classList.add('open');history.pushState({i:i.id},'');
@@ -260,22 +288,23 @@ function add(id,q,fromEl){box[id]=(box[id]||0)+q;if(box[id]<=0)delete box[id];cl
   requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.left=(f.right-56)+'px';d.style.top=(f.top+6)+'px';d.style.width=d.style.height='28px';d.style.opacity=.3}));setTimeout(()=>{d.remove();fab(true)},720)}
  else fab(true);
  if($('bsheet').classList.contains('on'))renderBox();}
-function fab(b){const{n,p,k}=totals(),f=$('fab');f.classList.toggle('on',n>0);$('cnt').textContent=ar(n);$('tot').textContent=ar(p)+' ر.س';$('tkc').textContent=ar(n)+' أصناف · '+ar(k)+' سعرة';if(b){f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}}
-function wa(){const{p}=totals();const t='هلا دريزل 👋 أبغى أطلب بوكس:\n'+Object.entries(box).map(([id,q])=>`• ${q} × ${byId(id).ar}`).join('\n')+`\nالمجموع: ${p} ر.س`;return`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`}
+function fab(b){const{n,p,k}=totals(),f=$('fab');f.classList.toggle('on',n>0);$('cnt').textContent=ar(n);$('tot').textContent=pr(p);$('tkc').textContent=ar(n)+' '+L().items+' · '+ar(k)+' '+L().kcal;if(b){f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}}
+function wa(){const{p}=totals();const t=L().wa(Object.entries(box).map(([id,q])=>`• ${q} × ${nm(byId(id))}`).join('\n'),p);return`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`}
 function renderBox(){
- const{n,p,k,c,s}=totals();
+ const{n,p,k,c,s}=totals(),t=L();
  const units=[];Object.entries(box).forEach(([id,q])=>{for(let x=0;x<q;x++)units.push(byId(id))});
  const size=n<=4?4:n<=9?9:16,cols=Math.sqrt(size),shown=units.slice(0,size);
  const slots=shown.map((i,x)=>`<span class="slot ${i.sec==='coffee'?'cup':''}" style="background-image:url(${card(i)});animation-delay:${x*40}ms"></span>`).join('')+Array.from({length:size-shown.length},()=>'<span class="slot" style="opacity:.4"></span>').join('');
- $('bsheet').innerHTML=`<div class="grab"></div><div class="bh"><h2>📦 بوكس دريزل</h2><p>حلا وقهوة في بوكس واحد، نسكّره لك ونرسله</p></div>
-  <div class="combo">${COMBOS.map((b,x)=>`<button data-combo="${x}">${b.name}<small>${b.sub}</small></button>`).join('')}</div>
-  ${n?`<div class="gbox ${closed?'closed':''}" id="gbox"><div class="tray" style="grid-template-columns:repeat(${cols},1fr)">${slots}</div><div class="lid"><b>دريزل</b></div></div><div class="sizes">بوكس ${ar(size)} قطع${n>16?' (+'+ar(n-16)+')':''}</div>`:''}
-  ${n&&s&&!c?`<div class="nudge">☕ الحلا أحلى مع قهوة… ضيف وحدة للبوكس؟</div>`:''}
-  ${n&&c&&!s?`<div class="nudge">🍫 قهوتك تبي معها حلا… شوف حلا الشتا؟</div>`:''}
-  <div class="rows">${n?Object.entries(box).map(([id,q])=>{const i=byId(id);return`<div class="r"><img src="${card(i)}" alt=""><div class="nm">${i.ar}<small>${ar(i.price*q)} ر.س · ${ar(i.kcal*q)} سعرة</small></div><div class="q"><button data-bq="${id}" data-d="1">+</button><span>${ar(q)}</span><button data-bq="${id}" data-d="-1">−</button></div></div>`}).join(''):'<p class="empty">البوكس فاضي… اختار بوكس جاهز من فوق أو أضف من المنيو 😋</p>'}</div>
-  <div class="sum"><span>السعرات</span><span>${ar(k)} سعرة</span></div>
-  <div class="sum"><span>المجموع</span><b>${ar(p)} ر.س</b></div>
-  ${n?(closed?`<a class="big wa" target="_blank" rel="noopener" href="${wa()}">💬 أرسل الطلب واتساب</a>`:`<button class="big close-b" data-close>🎀 سكّر البوكس</button>`):''}`;
+ $('bsheet').innerHTML=`<div class="grabbar"><div class="grab"></div><div class="bh"><div><h2>${t.boxT}</h2><p>${t.boxS}</p></div><button class="bx-x" data-hide aria-label="${t.back}">✕</button></div></div>
+  <div class="combo">${COMBOS.map((b,x)=>`<button data-combo="${x}">${lang==='ar'?b.name:b.en}<small>${b.sub?t.sub(ar(b.sub[0]),ar(b.sub[1])):t.morning}</small></button>`).join('')}</div>
+  ${n?`<div class="gbox ${closed?'closed':''}" id="gbox"><div class="tray" style="grid-template-columns:repeat(${cols},1fr)">${slots}</div><div class="lid"><b>${t.lid}</b></div></div><div class="sizes">${t.pcs(ar(size))}${n>16?' (+'+ar(n-16)+')':''}</div>`:''}
+  ${n&&s&&!c?`<button class="nudge go" data-hide data-go="coffee">${t.nudgeC}</button>`:''}
+  ${n&&c&&!s?`<button class="nudge go" data-hide data-go="winter">${t.nudgeS}</button>`:''}
+  <div class="rows">${n?Object.entries(box).map(([id,q])=>{const i=byId(id);return`<div class="r"><img src="${card(i)}" alt=""><div class="nm">${nm(i)}<small>${pr(i.price*q)} · ${ar(i.kcal*q)} ${t.kcal}</small></div><div class="q"><button data-bq="${id}" data-d="1">+</button><span>${ar(q)}</span><button data-bq="${id}" data-d="-1">−</button></div></div>`}).join(''):`<p class="empty">${t.empty}</p>`}</div>
+  <div class="sum"><span>${t.cal}</span><span>${ar(k)} ${t.kcal}</span></div>
+  <div class="sum"><span>${t.total}</span><b>${pr(p)}</b></div>
+  ${n?(closed?`<a class="big wa" target="_blank" rel="noopener" href="${wa()}">${t.send}</a>`:`<button class="big close-b" data-close>${t.seal}</button>`):''}
+  <button class="big back-m" data-hide>${t.menu}</button>`;
 }
 function openBox(){renderBox();$('scrim').classList.add('on');$('bsheet').classList.add('on')}
 function hideBox(){$('scrim').classList.remove('on');$('bsheet').classList.remove('on')}
@@ -283,6 +312,8 @@ function hideBox(){$('scrim').classList.remove('on');$('bsheet').classList.remov
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,.scrim');if(!t)return;
  if(t.id==='scrim')return hideBox();
+ if(t.id==='lang'){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('drz-lang',lang)}catch(e){}applyLang();return}
+ if(t.dataset.hide!==undefined){hideBox();if(t.dataset.go)setTimeout(()=>$(t.dataset.go).scrollIntoView({behavior:'smooth'}),300);return}
  if(t.dataset.m){mood=mood===t.dataset.m?null:t.dataset.m;render();if(mood){const f=document.querySelector('.row:not(.dim)');f&&f.scrollIntoView({behavior:'smooth',block:'center'})}return}
  if(t.dataset.go)return $(t.dataset.go).scrollIntoView({behavior:'smooth'});
  if(t.classList.contains('row'))return openItem(byId(t.dataset.id),t);
@@ -294,7 +325,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.close!==undefined){closed=true;$('gbox').classList.add('closed');setTimeout(renderBox,950);return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideBox()});
-render();
+applyLang();
 }
 </script>
 </body>
